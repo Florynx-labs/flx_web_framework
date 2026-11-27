@@ -1,4 +1,4 @@
-# Velix v5.3
+# flx v1.3
 
 <p align="center">
   <img src="./assets/flx_logo.png" width="100%" alt="flx cover" />
