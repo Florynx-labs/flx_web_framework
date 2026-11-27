@@ -1,7 +1,7 @@
 # Velix v5.3
 
 <p align="center">
-  <img src="./assets/velix cover.webp" width="100%" alt="Velix Cover" />
+  <img src="./assets/flx_logo.png" width="100%" alt="flx cover" />
 </p>
 
 > **A modern full-stack React framework** optimized for performance, SEO, simplicity, and developer experience.
