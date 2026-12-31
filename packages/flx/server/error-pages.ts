@@ -273,7 +273,7 @@ export function generate500Page(options: ErrorPageOptions): string {
       userFrames,
       ignoredFrames,
     };
-  }));
+  }));.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 
   const initialErr = JSON.parse(serializedErrors)[0];
   const totalCount = errorList.length;
@@ -338,7 +338,7 @@ export function generate500Page(options: ErrorPageOptions): string {
       }
 
       /* Fixed overlay backdrop: background page remains visible through blur */
-      .velix-overlay-backdrop {
+      .flx-overlay-backdrop {
         position: fixed;
         inset: 0;
         background: var(--overlay-bg);
@@ -352,7 +352,7 @@ export function generate500Page(options: ErrorPageOptions): string {
         z-index: 999999;
       }
 
-      .velix-dialog {
+      .flx-dialog {
         background: var(--box-bg);
         border: 1px solid var(--box-border);
         border-radius: 14px;
@@ -648,8 +648,8 @@ export function generate500Page(options: ErrorPageOptions): string {
     </style>
 </head>
 <body>
-    <div class="velix-overlay-backdrop">
-      <div class="velix-dialog" role="dialog" aria-modal="true">
+    <div class="flx-overlay-backdrop">
+      <div class="flx-dialog" role="dialog" aria-modal="true">
         <!-- Header -->
         <div class="dialog-header">
           <div class="header-left">
@@ -716,7 +716,7 @@ export function generate500Page(options: ErrorPageOptions): string {
         <div class="dialog-footer">
           <span>FLX Development Overlay</span>
           <div class="footer-actions">
-            <a href="https://velixcloud.io/docs" target="_blank" rel="noreferrer">Documentation</a>
+            <a href="https://flxcloud.io/docs" target="_blank" rel="noreferrer">Documentation</a>
             <a href="javascript:location.reload()">Reload Page</a>
           </div>
         </div>
