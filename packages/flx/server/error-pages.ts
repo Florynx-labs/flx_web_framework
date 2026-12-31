@@ -273,7 +273,7 @@ export function generate500Page(options: ErrorPageOptions): string {
       userFrames,
       ignoredFrames,
     };
-  }));.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+  })).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 
   const initialErr = JSON.parse(serializedErrors)[0];
   const totalCount = errorList.length;
