@@ -21,13 +21,8 @@ async function startDev() {
 
   if (isPack) {
     try {
-      let PackModule: any;
-      try {
-        PackModule = await import('@florynx-labs/flx-pack');
-      } catch {
-        PackModule = await import('@teamvelix/velix-pack');
-      }
-      const PackClass = PackModule.FlxPack || PackModule.VelixPack;
+      const PackModule = await import('@florynx-labs/flx-pack');
+      const PackClass = PackModule.FlxPack;
       packInstance = new PackClass({ projectRoot, mode: 'development' });
       const stats = await packInstance.build();
       logger.success(`FLX Pack initialized (${stats.modulesCount} modules, ${stats.chunksCount} chunks, ${(stats.duration / 1000).toFixed(2)}s)`);
