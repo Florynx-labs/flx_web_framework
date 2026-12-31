@@ -1,4 +1,4 @@
-# Incremental Rebuilds in Velix Pack
+# Incremental Rebuilds in FLX Pack
 
 When a file changes in development:
 
