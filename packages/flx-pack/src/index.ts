@@ -1,5 +1,6 @@
 import path from 'path';
 import fs from 'fs';
+import crypto from 'node:crypto';
 import { Resolver } from './resolver/index.js';
 import { ModuleGraph } from './graph/module-graph.js';
 import { TransformPipeline } from './transform/index.js';
@@ -156,15 +157,14 @@ export class FlxPack {
     this.processingSet.add(filePath);
     try {
       const relativeId = this.moduleGraph.toRelativeId(filePath);
-      const transformResult = await this.pipeline.transform(filePath);
-      let cached = this.cache.get(relativeId, transformResult.hash);
-      if (!cached) {
-        cached = {
-          hash: transformResult.hash, code: transformResult.code,
-          imports: transformResult.imports, type: transformResult.type, timestamp: Date.now(),
-        };
-        this.cache.set(relativeId, cached);
+      const source = fs.readFileSync(filePath, 'utf-8');
+      const hash = crypto.createHash('sha256').update(source).digest('hex');
+      let transformResult = this.cache.get(relativeId, hash);
+      if (!transformResult) {
+        transformResult = await this.pipeline.transform(filePath, source, hash);
+        this.cache.set(relativeId, { ...transformResult, timestamp: Date.now() });
       }
+
       const mod = this.moduleGraph.addModule(filePath, transformResult.type);
       mod.hash = transformResult.hash;
       this.moduleGraph.updateDependencies(filePath, transformResult.imports);
@@ -198,5 +198,5 @@ export class FlxPack {
   public getStats(): BuildStats { return this.stats; }
 }
 
-export type { FlxPack as VelixPack };
+
 
