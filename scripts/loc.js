@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Velix LOC (Lines of Code) Counter
+ * FLX LOC (Lines of Code) Counter
  * Counts total lines and lines per file type across the project.
  *
  * Usage: node scripts/loc.js
@@ -15,7 +15,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const IGNORED_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.velix', '.next', 'coverage']);
+const IGNORED_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.flx', '.velix', '.next', 'coverage']);
 const EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx'];
 
 function walk(dir, results = []) {
@@ -66,7 +66,7 @@ for (const file of files) {
 const label = (ext) => ext.replace('.', '').toUpperCase();
 
 console.log('');
-console.log('  ▲ Velix — Lines of Code');
+console.log('  ▲ FLX — Lines of Code');
 console.log('  ──────────────────────────────');
 console.log(`  Total lines:  ${counts.total}`);
 console.log('');
