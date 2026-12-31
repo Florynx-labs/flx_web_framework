@@ -2,7 +2,6 @@ import esbuild from 'esbuild';
 import path from 'path';
 import fs from 'fs';
 import { ModuleGraph } from '../graph/module-graph.js';
-import { CodeSplitter } from './code-splitter.js';
 import { Chunk } from './chunk.js';
 
 export interface BundlerOptions {
@@ -27,9 +26,7 @@ export class Bundler {
     this.sourcemap = options.sourcemap ?? true;
   }
 
-  public async bundle(moduleGraph: ModuleGraph): Promise<Chunk[]> {
-    const splitter = new CodeSplitter(moduleGraph);
-    const chunks = splitter.splitIntoChunks();
+  public async bundle(moduleGraph: ModuleGraph): Promise<void> {
     const allModules = Array.from(moduleGraph.getAllModules().values());
 
     const serverFiles = allModules
@@ -92,6 +89,6 @@ export class Bundler {
       });
     }
 
-    return chunks;
+
   }
 }
