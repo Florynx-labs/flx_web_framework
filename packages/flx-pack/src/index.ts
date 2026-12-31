@@ -16,7 +16,7 @@ export { ModuleGraph } from './graph/module-graph.js';
 export { CacheManager } from './cache/index.js';
 export { formatBuildStats } from './analyzer/index.js';
 
-export class VelixPack {
+export class FlxPack {
   private options: Required<PackOptions>;
   private resolver: Resolver;
   private moduleGraph: ModuleGraph;
@@ -36,7 +36,7 @@ export class VelixPack {
     this.options = {
       projectRoot,
       appDir: options.appDir || path.join(projectRoot, 'app'),
-      outDir: options.outDir || (fs.existsSync(path.join(projectRoot, '.velix')) ? path.join(projectRoot, '.velix') : path.join(projectRoot, '.flx')),
+      outDir: options.outDir || (path.join(projectRoot, '.flx')),
       mode: options.mode || 'development',
       minify: options.minify ?? false,
       sourcemap: options.sourcemap ?? true,
@@ -69,7 +69,7 @@ export class VelixPack {
       throw new Error(`[VELIX_PACK] Build failed due to ${violations.length} server/client boundary violation(s).`);
     }
 
-    const chunks = await this.bundler.bundle(this.moduleGraph);
+    await this.bundler.bundle(this.moduleGraph);
     const cacheStats = this.cache.getStats();
     const modules = Array.from(this.moduleGraph.getAllModules().values());
     const outputSizes = this.measureClientOutput();
@@ -88,9 +88,6 @@ export class VelixPack {
       asyncJsSize: outputSizes.asyncBytes,
     };
 
-    // Keep the splitter result observable through stats while avoiding unused
-    // planning data in the public result contract.
-    void chunks;
     return this.stats;
   }
 
@@ -187,10 +184,10 @@ export class VelixPack {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const fullPath = path.join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name !== 'node_modules' && entry.name !== '.velix' && entry.name !== '.flx' && entry.name !== 'dist') {
+        if (!['node_modules', '.git', '.flx', '.velix', 'dist', 'coverage', '.next', '.turbo'].includes(entry.name)) {
           results.push(...this.findSourceFiles(fullPath));
         }
-      } else if (/\.(tsx?|jsx?)$/.test(entry.name)) {
+      } else if (/\.(?:tsx?|jsx?)$/.test(entry.name) && !/\.d\.[cm]?ts$/i.test(entry.name)) {
         results.push(fullPath);
       }
     }
@@ -201,6 +198,5 @@ export class VelixPack {
   public getStats(): BuildStats { return this.stats; }
 }
 
-export const FlxPack = VelixPack;
-export type FlxPack = VelixPack;
+export type { FlxPack as VelixPack };
 
