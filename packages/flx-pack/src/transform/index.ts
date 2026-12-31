@@ -14,9 +14,9 @@ export class TransformPipeline {
     this.resolver = resolver;
   }
 
-  public async transform(filePath: string): Promise<TransformResult> {
-    const content = fs.readFileSync(filePath, 'utf-8');
-    const hash = crypto.createHash('md5').update(content).digest('hex');
+  public async transform(filePath: string, source?: string, sourceHash?: string): Promise<TransformResult> {
+    const content = source ?? fs.readFileSync(filePath, 'utf-8');
+    const hash = sourceHash ?? crypto.createHash('sha256').update(content).digest('hex');
     const ext = path.extname(filePath);
 
     if (ext === '.ts' || ext === '.tsx' || ext === '.js' || ext === '.jsx') {
