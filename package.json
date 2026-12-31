@@ -2,7 +2,7 @@
   "name": "flx",
   "version": "1.0.0",
   "private": true,
-  "description": "FLX — The Full-Stack React Framework by Florynx Labs. Build without limits.",
+  "description": "FLX Web Framework — a modern full-stack React framework by Florynx Labs.",
   "type": "module",
   "scripts": {
     "dev": "npx tsx packages/flx/runtime/start-dev.ts",
@@ -33,12 +33,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/florynx-labs/flx.git"
+    "url": "git+https://github.com/Florynx-labs/flx_web_framework.git"
   },
   "bugs": {
-    "url": "https://github.com/florynx-labs/flx/issues"
+    "url": "https://github.com/Florynx-labs/flx_web_framework/issues"
   },
-  "homepage": "https://flx.florynx.dev",
+  "homepage": "https://github.com/Florynx-labs/flx_web_framework#readme",
   "dependencies": {
     "chokidar": "^3.6.0",
     "esbuild": "0.25.0",
