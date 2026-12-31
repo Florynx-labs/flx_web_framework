@@ -1,6 +1,6 @@
-# Contributing to Velix
+# Contributing to FLX
 
-Thank you for contributing to Velix! This guide explains the project architecture, coding conventions, and the process for submitting contributions.
+Thank you for contributing to FLX! This guide explains the project architecture, coding conventions, and the process for submitting contributions.
 
 ## Table of Contents
 
@@ -16,30 +16,30 @@ Thank you for contributing to Velix! This guide explains the project architectur
 
 ## Architecture Overview
 
-Velix is a pnpm monorepo consisting of the following packages:
+FLX is a pnpm monorepo consisting of the following packages:
 
 | Package | Responsibility |
 |---|---|
-| `packages/velix-core` | Pure framework logic: async router, cache, config, middleware, plugins. **Zero React dependencies.** |
-| `packages/velix-react` | React adapter: hooks (`useAction`, `useIsland`), components (`<Link>`, `<Head>`), client/server bridge |
-| `packages/velix-cli` | CLI tool: commands `velix dev`, `velix build`, `velix start`. Consumes `velix-core` |
-| `packages/create-velix-app` | Scaffolding: `npx create-velix-app`. Generates the initial structure of a Velix app |
-| `@velix/cache-redis` | Optional Redis adapter: implements `ICacheAdapter` via `ioredis`. Peer dependency on Redis >=5 |
+| `packages/flx-core` | Pure framework logic: async router, cache, config, middleware, plugins. **Zero React dependencies.** |
+| `packages/flx-react` | React adapter: hooks (`useAction`, `useIsland`), components (`<Link>`, `<Head>`), client/server bridge |
+| `packages/flx-cli` | CLI tool: commands `flx dev`, `flx build`, `flx start`. Consumes `flx-core` |
+| `packages/create-flx-app` | Scaffolding: `npx create-flx-app`. Generates the initial structure of a FLX app |
+| `@florynx-labs/flx-cache-redis` | Optional Redis adapter: implements `ICacheAdapter` via `ioredis`. Peer dependency on Redis >=5 |
 
 ### Dependency Diagram
 
 ```
-create-velix-app
+create-flx-app
       ↓
-  velix-cli
+  flx-cli
       ↓
-   velix ← velix-react
+   flx ← flx-react
       ↓
- velix-core
+ flx-core
 
-@velix/cache-redis
+@florynx-labs/flx-cache-redis
       ↓ (peer)
- velix-core/cache/adapter
+ flx-core/cache/adapter
 ```
 
 ---
@@ -50,10 +50,10 @@ These rules are enforced by lint checks and must be respected in every PR:
 
 | Rule | Explanation |
 |---|---|
-| `velix-core` **must NEVER** import React | Core logic remains framework-agnostic |
-| `velix-react` **can** import `velix-core` | It is its only allowed dependent |
-| `@velix/cache-redis` **must not** import `velix-react` | The Redis adapter is headless |
-| `velix-cli` **must not** import `velix-react` | The CLI runs on the server side only |
+| `flx-core` **must NEVER** import React | Core logic remains framework-agnostic |
+| `flx-react` **can** import `flx-core` | It is its only allowed dependent |
+| `@florynx-labs/flx-cache-redis` **must not** import `flx-react` | The Redis adapter is headless |
+| `flx-cli` **must not** import `flx-react` | The CLI runs on the server side only |
 
 > [!WARNING]
 > Any violation of these boundaries is grounds for immediate rejection of the PR, regardless of code quality.
@@ -64,8 +64,8 @@ These rules are enforced by lint checks and must be respected in every PR:
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/velixteam/velix.git
-cd velix
+git clone https://github.com/flxteam/flx.git
+cd flx
 
 # 2. Install dependencies (pnpm workspaces)
 pnpm install
@@ -84,7 +84,7 @@ pnpm typecheck
 
 | Command | Action |
 |---|---|
-| `pnpm dev:packages` | Watch mode (tsup --watch) on velix-core, velix-react, velix-cli |
+| `pnpm dev:packages` | Watch mode (tsup --watch) on flx-core, flx-react, flx-cli |
 | `pnpm test` | `vitest run --coverage` — 80% thresholds for statements/lines/functions |
 | `pnpm typecheck` | `tsc --noEmit` on all packages |
 | `pnpm build:packages` | Production build of all packages |
@@ -96,13 +96,13 @@ pnpm typecheck
 
 Following this order ensures types are available before implementation:
 
-1. **Types** in `packages/velix-core/src/types/index.ts` or the types file of the concerned module
-2. **Pure Logic** in `packages/velix-core/src/` (no React, no DOM-specific code)
-3. **React Hooks / Components** in `packages/velix-react/src/` if the feature has a UI aspect
+1. **Types** in `packages/flx-core/src/types/index.ts` or the types file of the concerned module
+2. **Pure Logic** in `packages/flx-core/src/` (no React, no DOM-specific code)
+3. **React Hooks / Components** in `packages/flx-react/src/` if the feature has a UI aspect
 4. **Export** from the correct entry point:
-   - Server logic → `velix/server`
-   - Client logic → `velix/client`
-   - Universal → `velix`
+   - Server logic → `flx/server`
+   - Client logic → `flx/client`
+   - Universal → `flx`
 5. **Tests** with respected coverage thresholds (see Coverage section)
 6. `tsc --noEmit` → **0 errors** before submitting the PR
 
@@ -159,7 +159,7 @@ To create a new cache adapter (e.g., Memcached, DynamoDB, Cloudflare KV):
 
 ```ts
 // packages/cache-xxx/src/xxx.adapter.ts
-import type { ICacheAdapter, CacheSetOptions } from '@teamvelix/velix-core';
+import type { ICacheAdapter, CacheSetOptions } from '@florynx-labs/flx-core';
 // or copy the interface locally to avoid circular dependencies
 
 export class XxxCacheAdapter implements ICacheAdapter {
@@ -181,7 +181,7 @@ packages/cache-xxx/
     xxx.adapter.ts
     types.ts
     index.ts
-  package.json    (name: @velix/cache-xxx)
+  package.json    (name: @flx/cache-xxx)
   tsconfig.json
   README.md
 ```
@@ -197,9 +197,9 @@ const adapter = new XxxCacheAdapter({ client: new MockXxx() });
 ### 4. README with configuration example
 
 ```ts
-// velix.config.ts
-import { defineConfig } from 'velix';
-import { XxxCacheAdapter } from '@velix/cache-xxx';
+// flx.config.ts
+import { defineConfig } from 'flx';
+import { XxxCacheAdapter } from '@flx/cache-xxx';
 
 export default defineConfig({
   cache: {
