@@ -204,19 +204,19 @@ export async function createServer(options: {
       }
 
       // ── Server actions ──
-      if (pathname === '/__flx/action' && req.method === 'POST') {
+      if ((pathname === '/__flx/action' || pathname === '/__velix/action') && req.method === 'POST') {
         await handleServerAction(req, res);
         return;
       }
 
       // ── FLX internal assets ──
-      if (pathname === '/__flx/image') {
+      if ((pathname === '/__flx/image' || pathname === '/__velix/image')) {
         const { handleImageOptimization } = await import('./image-optimizer.js');
         await handleImageOptimization(req, res, projectRoot);
         return;
       }
 
-      if (pathname.startsWith('/__flx/')) {
+      if ((pathname.startsWith('/__flx/') || pathname.startsWith('/__velix/'))) {
         await serveFlxInternal(pathname, req, res, projectRoot, isDev);
         return;
       }
@@ -749,7 +749,7 @@ async function handlePageRoute(
 
 async function serveFlxInternal(pathname: string, req: http.IncomingMessage, res: http.ServerResponse, projectRoot: string, isDev: boolean = false) {
   // HMR endpoint for dev mode
-  if (pathname === '/__flx/hmr') {
+  if (pathname === '/__flx/hmr' || pathname === '/__velix/hmr') {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -767,7 +767,7 @@ async function serveFlxInternal(pathname: string, req: http.IncomingMessage, res
     return;
   }
 
-  if (pathname === '/__flx/logo.webp') {
+  if (pathname === '/__flx/logo.webp' || pathname === '/__velix/logo.webp') {
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
     // Check multiple possible locations for the logo
@@ -792,7 +792,7 @@ async function serveFlxInternal(pathname: string, req: http.IncomingMessage, res
 
   // HMR Client Serving
   // Look for: (1) pre-compiled dist file (npm installs), (2) monorepo src (dev)
-  if (pathname === '/__flx/hmr-client.js') {
+  if (pathname === '/__flx/hmr-client.js' || pathname === '/__velix/hmr-client.js') {
     const __filenameHmr = fileURLToPath(import.meta.url);
     const __dirnameHmr = path.dirname(__filenameHmr);
     try {
@@ -856,13 +856,13 @@ async function serveFlxInternal(pathname: string, req: http.IncomingMessage, res
   }
 
   // Dynamic Island Serving (Development only)
-  if (pathname.startsWith('/__flx/islands/') && pathname.endsWith('.js')) {
+  if ((pathname.startsWith('/__flx/islands/') || pathname.startsWith('/__velix/islands/')) && pathname.endsWith('.js')) {
     if (!isDev) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('Not found: dynamic island bundling is disabled in production');
       return;
     }
-    const componentName = pathname.replace('/__flx/islands/', '').replace('.js', '');
+    const componentName = pathname.replace(/^\/__(?:flx|velix)\/islands\//, '').replace('.js', '');
     try {
       // Find the component file
       const searchDirs = [
@@ -916,8 +916,8 @@ async function serveFlxInternal(pathname: string, req: http.IncomingMessage, res
   }
 
   // React & ReactDOM Client serving
-  if (pathname === '/__flx/react.js' || pathname === '/__flx/react-dom-client.js') {
-    const dep = pathname === '/__flx/react.js' ? 'react' : 'react-dom/client';
+  if (pathname === '/__flx/react.js' || pathname === '/__flx/react-dom-client.js' || pathname === '/__velix/react.js' || pathname === '/__velix/react-dom-client.js') {
+    const dep = pathname.endsWith('/react.js') ? 'react' : 'react-dom/client';
     try {
       const result = await esbuild.build({
         entryPoints: [dep],
