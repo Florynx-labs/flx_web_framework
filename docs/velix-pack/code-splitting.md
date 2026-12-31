@@ -1,6 +1,6 @@
 # Code Splitting
 
-Velix Pack automatically splits your application into distinct chunks:
+FLX Pack automatically splits your application into distinct chunks:
 
 1. **Server Bundle**: All modules in `server/` or marked with `'use server'`.
 2. **Client Main Bundle**: Core client modules shared across routes.
