@@ -65,9 +65,9 @@ export class FlxPack {
     const violations = this.moduleGraph.checkBoundaries();
     if (violations.length > 0) {
       for (const v of violations) {
-        console.error(`ERROR [FLX_PACK\nServer module imported from client module.\nclient: ${v.clientModule}\nserver: ${v.serverModule}\n`);
+        console.error(`ERROR [FLX_PACK]\nServer module imported from client module.\nclient: ${v.clientModule}\nserver: ${v.serverModule}\n`);
       }
-      throw new Error(`[VELIX_PACK] Build failed due to ${violations.length} server/client boundary violation(s).`);
+      throw new Error(`[FLX_PACK] Build failed due to ${violations.length} server/client boundary violation(s).`);
     }
 
     await this.bundler.bundle(this.moduleGraph);
