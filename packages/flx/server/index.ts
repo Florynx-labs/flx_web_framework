@@ -662,7 +662,7 @@ async function handlePageRoute(
       {
         errorComponent: ErrorComponent as any,
         notFoundComponent: NotFoundComponent as any,
-        routePath: route.filePath,
+        routePath: route.path,
       },
       pageElement
     );
