@@ -98,7 +98,14 @@ describe('Error Pages & Dev Overlay (Section 2)', () => {
     expect(html).toContain('/docs');
   });
 
-  it('escapes script-closing payloads before embedding error data in the page', () => {\n    const payload = '</script><script>window.__xss = true</script>';\n    const html = generate500Page({ statusCode: 500, title: 'Unsafe error', message: payload, isDev: true });\n    expect(html).not.toContain(payload);\n    expect(html).toContain('\\\\u003c/script\\\\u003e');\n  });\n\n  it('generates clean production 500 page when isDev is false', () => {
+  it('escapes script-closing payloads before embedding error data in the page', () => {
+    const payload = '</script><script>window.__xss = true</script>';
+    const html = generate500Page({ statusCode: 500, title: 'Unsafe error', message: payload, isDev: true });
+    expect(html).not.toContain(payload);
+    expect(html).toContain('\\u003c/script\\u003e');
+  });
+
+  it('generates clean production 500 page when isDev is false', () => {
     const html = generateErrorPage(500, {
       title: 'Server Error',
       message: 'Sensitive database connection string leaked here',
