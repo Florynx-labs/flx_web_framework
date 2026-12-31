@@ -1,19 +1,19 @@
-# @velix/cache-redis
+# @florynx-labs/flx-cache-redis
 
-Redis cache adapter for Velix — implements `ICacheAdapter` via [ioredis](https://github.com/redis/ioredis).
+Redis cache adapter for FLX — implements `ICacheAdapter` via [ioredis](https://github.com/redis/ioredis).
 
 ## Installation
 
 ```bash
-pnpm add @velix/cache-redis ioredis
+pnpm add @florynx-labs/flx-cache-redis ioredis
 ```
 
 ## Usage
 
 ```ts
-// velix.config.ts
-import { defineConfig } from 'velix';
-import { RedisCacheAdapter } from '@velix/cache-redis';
+// flx.config.ts
+import { defineConfig } from 'flx';
+import { RedisCacheAdapter } from '@florynx-labs/flx-cache-redis';
 
 export default defineConfig({
   cache: {
@@ -30,7 +30,7 @@ export default defineConfig({
 |---|---|---|---|
 | `url` | `string` | `'redis://localhost:6379'` | URL de connexion Redis |
 | `client` | `Redis` | — | Instance ioredis pré-configurée (prioritaire sur `url`) |
-| `keyPrefix` | `string` | `'velix:'` | Préfixe appliqué à toutes les clés |
+| `keyPrefix` | `string` | `'flx:'` | Préfixe appliqué à toutes les clés |
 | `defaultTTL` | `number` | `undefined` | TTL par défaut en millisecondes |
 
 ## Features
@@ -38,15 +38,15 @@ export default defineConfig({
 - **TTL natif Redis** via la commande `PX` (précision milliseconde)
 - **Invalidation par tag** avec un Set Redis par tag, suppression **atomique** via script Lua
 - **Suppression par préfixe** via `SCAN` non-bloquant (ne jamais utiliser `KEYS` en prod)
-- **Clear sélectif** : supprime uniquement les clés `velix:*`, sans impacter les autres apps
+- **Clear sélectif** : supprime uniquement les clés `flx:*`, sans impacter les autres apps
 
 ## Cache Tag Invalidation
 
 ```ts
-import { VelixCache } from 'velix';
-import { RedisCacheAdapter } from '@velix/cache-redis';
+import { FLXCache } from 'flx';
+import { RedisCacheAdapter } from '@florynx-labs/flx-cache-redis';
 
-const cache = new VelixCache(new RedisCacheAdapter({ url: process.env.REDIS_URL }));
+const cache = new FLXCache(new RedisCacheAdapter({ url: process.env.REDIS_URL }));
 
 // Stocker avec des tags
 await cache.unstable_cache(fetchProducts, ['products'], {
@@ -60,11 +60,11 @@ await cache.revalidateTag('products');
 
 ## Architecture
 
-Ce package est volontairement indépendant de `velix-core` pour permettre son utilisation
-dans des contextes non-Velix. Il expose sa propre copie de l'interface `ICacheAdapter`.
+Ce package est volontairement indépendant de `flx-core` pour permettre son utilisation
+dans des contextes non-FLX. Il expose sa propre copie de l'interface `ICacheAdapter`.
 
 ```
-@velix/cache-redis
+@florynx-labs/flx-cache-redis
 ├── src/
 │   ├── redis.adapter.ts  ← Implémentation principale
 │   ├── types.ts          ← Types exportés
