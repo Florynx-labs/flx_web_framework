@@ -32,11 +32,7 @@ async function main() {
     ],
   });
 
-  try {
-    execSync('npx tsc --emitDeclarationOnly --outDir dist', { stdio: 'ignore' });
-  } catch {
-    // Non-fatal if tsc is not found locally
-  }
+  execSync('tsc --emitDeclarationOnly --outDir dist', { stdio: 'inherit' });
 
   console.log('✓ FLX Pack built cleanly to dist/index.js and dist/index.d.ts');
 }
