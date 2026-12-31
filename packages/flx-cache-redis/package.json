@@ -1,6 +1,6 @@
 {
   "name": "@florynx-labs/flx-cache-redis",
-  "version": "1.0.0",
+  "version": "27.0.0",
   "description": "Redis cache adapter for FLX — implements ICacheAdapter via ioredis",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
