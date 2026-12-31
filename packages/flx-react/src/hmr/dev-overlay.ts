@@ -93,7 +93,7 @@ const styles = [
   '.flx-error-actions{display:flex;gap:9px;flex-wrap:wrap}.flx-error-action{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid #3a403a;border-radius:7px;background:#171b17;color:#e8ece8;text-decoration:none;font-size:12px;cursor:pointer}',
   '.flx-error-action.secondary{background:transparent;color:#aeb5ae}',
   '@media(max-width:600px){.flx-toast{right:12px;bottom:12px}.flx-error-backdrop{padding:10px}.flx-error-body{padding:14px}}'
-].join('\\n');
+].join('\n');
 
 export const FlxDevOverlay = {
   getContainer,
