@@ -13,13 +13,8 @@ export async function packCommand(args: string[]) {
   const isProfile = args.includes('--profile');
 
   try {
-    let PackModule: any;
-    try {
-      PackModule = await import('@florynx-labs/flx-pack');
-    } catch {
-      PackModule = await import('@teamvelix/velix-pack');
-    }
-    const PackClass = PackModule.FlxPack || PackModule.VelixPack;
+    const PackModule = await import('@florynx-labs/flx-pack');
+    const PackClass = PackModule.FlxPack;
     const formatStats = PackModule.formatBuildStats;
 
     const pack = new PackClass({
