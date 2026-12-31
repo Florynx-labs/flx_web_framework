@@ -56,5 +56,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "optionalDependencies": {
+    "@florynx-labs/flx-pack": "workspace:*"
   }
 }
