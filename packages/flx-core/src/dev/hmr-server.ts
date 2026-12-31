@@ -34,7 +34,7 @@ export function createHMRServer(
   });
 
   const watcher = chokidar.watch(projectRoot, {
-    ignored: /node_modules|\ .flx|dist|\.git/,
+    ignored: /node_modules|\.flx|\.git|\.next|dist|coverage/,
     persistent: true,
     ignoreInitial: true,
   });
