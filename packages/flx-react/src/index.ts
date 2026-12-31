@@ -7,5 +7,5 @@ export * from './hooks/index.js';
 export * from './helpers.js';
 export * from './components/VelixErrorBoundary.js';
 export * from './components/VelixDefaultErrorPage.js';
-export { VelixErrorBoundary as FlxErrorBoundary } from './components/VelixErrorBoundary.js';
-export { VelixDefaultErrorPage as FlxDefaultErrorPage } from './components/VelixDefaultErrorPage.js';
+export { FlxErrorBoundary } from './components/VelixErrorBoundary.js';\nexport { VelixErrorBoundary } from './components/VelixErrorBoundary.js';
+export { FlxDefaultErrorPage } from './components/VelixDefaultErrorPage.js';\nexport { VelixDefaultErrorPage } from './components/VelixDefaultErrorPage.js';
