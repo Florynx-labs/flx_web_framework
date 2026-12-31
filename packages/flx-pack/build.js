@@ -20,7 +20,6 @@ async function main() {
     },
     external: [
       '@florynx-labs/flx-core',
-      '@teamvelix/velix-core',
       'chokidar',
       'esbuild',
       'picocolors',
