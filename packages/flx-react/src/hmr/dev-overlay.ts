@@ -116,6 +116,3 @@ export const FlxDevOverlay = {
     document.head.appendChild(style);
   },
 };
-
-/** @deprecated Use FlxDevOverlay. */
-export const VelixDevOverlay = FlxDevOverlay;
