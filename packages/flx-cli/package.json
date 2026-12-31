@@ -21,7 +21,8 @@
     "@florynx-labs/flx": "workspace:*",
     "ora": "^8.1.1",
     "picocolors": "^1.1.1",
-    "prompts": "^2.4.2"
+    "prompts": "^2.4.2",
+    "@florynx-labs/flx-pack": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.2",
