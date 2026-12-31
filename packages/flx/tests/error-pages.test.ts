@@ -36,8 +36,8 @@ describe('Error Pages & Dev Overlay (Section 2)', () => {
   it('correctly classifies internal node and velix frames as ignored', () => {
     expect(isIgnoredPath('node:internal/process/task_queues:83:21')).toBe(true);
     expect(isIgnoredPath('/home/user/project/node_modules/react/index.js')).toBe(true);
-    expect(isIgnoredPath('/home/user/project/packages/velix/server/index.ts')).toBe(true);
-    expect(isIgnoredPath('/home/user/project/@teamvelix/velix-core/dist/index.js')).toBe(true);
+    expect(isIgnoredPath('/home/user/project/packages/flx/server/index.ts')).toBe(true);
+    expect(isIgnoredPath('/home/user/project/@florynx-labs/flx-core/dist/index.js')).toBe(true);
 
     expect(isIgnoredPath('/home/user/project/app/page.tsx')).toBe(false);
     expect(isIgnoredPath('/home/user/project/components/Header.tsx')).toBe(false);
@@ -90,7 +90,7 @@ describe('Error Pages & Dev Overlay (Section 2)', () => {
       isDev: true,
     });
 
-    expect(html).toContain('velix-overlay-backdrop');
+    expect(html).toContain('flx-overlay-backdrop');
     expect(html).toContain('Copy Error');
     expect(html).toContain('Show 1 ignore-listed frames');
     expect(html).toContain('Open in editor');
