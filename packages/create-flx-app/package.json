@@ -1,6 +1,6 @@
 {
   "name": "@florynx-labs/create-flx-app",
-  "version": "1.0.0",
+  "version": "27.0.0",
   "description": "Create FLX Web Framework applications with one command",
   "type": "module",
   "bin": {
