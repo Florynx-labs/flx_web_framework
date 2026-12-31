@@ -1,5 +1,5 @@
 /**
- * `velix doctor` & `velix info`
+ * `flx doctor` & `flx info`
  * Health check & diagnostic tool verifying styling, runtime, dependencies, and imports.
  */
 import fs from 'fs';
@@ -34,9 +34,9 @@ export async function doctorCommand() {
   }
 
   // 2. Project structure & config
-  const hasConfig = fs.existsSync(path.join(cwd, 'flx.config.ts')) || fs.existsSync(path.join(cwd, 'flx.config.js')) || fs.existsSync(path.join(cwd, 'velix.config.ts')) || fs.existsSync(path.join(cwd, 'velix.config.js'));
+  const hasConfig = fs.existsSync(path.join(cwd, 'flx.config.ts')) || fs.existsSync(path.join(cwd, 'flx.config.js')) || fs.existsSync(path.join(cwd, 'flx.config.ts')) || fs.existsSync(path.join(cwd, 'flx.config.js'));
   if (hasConfig) {
-    const configName = fs.existsSync(path.join(cwd, 'flx.config.ts')) ? 'flx.config.ts' : fs.existsSync(path.join(cwd, 'flx.config.js')) ? 'flx.config.js' : 'velix.config.ts';
+    const configName = fs.existsSync(path.join(cwd, 'flx.config.ts')) ? 'flx.config.ts' : fs.existsSync(path.join(cwd, 'flx.config.js')) ? 'flx.config.js' : 'flx.config.ts';
     results.push({ name: configName, status: 'pass', detail: 'Found' });
   } else {
     results.push({ name: 'flx.config.ts', status: 'warn', message: 'Missing flx.config.ts (using framework defaults)' });
@@ -135,7 +135,7 @@ export async function doctorCommand() {
       results.push({ name: 'Compiled CSS output', status: 'fail', message: 'Compiled CSS file exists but is empty (0 bytes)' });
     }
   } else {
-    results.push({ name: 'Compiled CSS output', status: 'warn', message: 'public/tailwind.css not generated yet (run velix build or velix dev)' });
+    results.push({ name: 'Compiled CSS output', status: 'warn', message: 'public/tailwind.css not generated yet (run flx build or flx dev)' });
   }
 
   // 6. Build Manifest Verification (dist/manifest.json)
@@ -146,7 +146,7 @@ export async function doctorCommand() {
       results.push({
         name: 'Build manifest (dist/manifest.json)',
         status: 'fail',
-        message: 'dist/manifest.json is missing. Run `velix build` to generate the production manifest.',
+        message: 'dist/manifest.json is missing. Run `flx build` to generate the production manifest.',
       });
     } else {
       try {
@@ -236,11 +236,11 @@ export async function doctorCommand() {
     results.push({
       name: 'Build manifest',
       status: 'warn',
-      message: 'dist/ directory not found (run `velix build` to test production manifest)',
+      message: 'dist/ directory not found (run `flx build` to test production manifest)',
     });
   }
 
-  // 7. Accessibility of /__flx/hmr-client.js (or /__velix/hmr-client.js)
+  // 7. Accessibility of /__flx/hmr-client.js (or /__flx/hmr-client.js)
   let hmrClientFound = false;
   const hmrCandidates = [
     path.join(cwd, 'node_modules', '@florynx-labs', 'flx-react', 'dist', 'hmr-client.js'),
@@ -252,12 +252,12 @@ export async function doctorCommand() {
     path.join(cwd, '..', 'packages', 'flx-react', 'dist', 'hmr-client.js'),
     path.join(cwd, '..', 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
     path.join(cwd, '..', 'packages', 'flx', 'dist', 'hmr-client.js'),
-    path.join(cwd, 'node_modules', '@teamvelix', 'velix-react', 'dist', 'hmr-client.js'),
-    path.join(cwd, 'node_modules', '@teamvelix', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-    path.join(cwd, 'node_modules', '@teamvelix', 'velix', 'dist', 'hmr-client.js'),
-    path.join(cwd, 'packages', 'velix-react', 'dist', 'hmr-client.js'),
-    path.join(cwd, 'packages', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-    path.join(cwd, 'packages', 'velix', 'dist', 'hmr-client.js'),
+    path.join(cwd, 'node_modules', '@teamflx', 'flx-react', 'dist', 'hmr-client.js'),
+    path.join(cwd, 'node_modules', '@teamflx', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+    path.join(cwd, 'node_modules', '@teamflx', 'flx', 'dist', 'hmr-client.js'),
+    path.join(cwd, 'packages', 'flx-react', 'dist', 'hmr-client.js'),
+    path.join(cwd, 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+    path.join(cwd, 'packages', 'flx', 'dist', 'hmr-client.js'),
   ];
   for (const c of hmrCandidates) {
     if (fs.existsSync(c)) {
@@ -364,7 +364,7 @@ export async function doctorCommand() {
   } else if (warnCount > 0) {
     console.log(`  ${pc.yellow(`⚠ System healthy with ${warnCount} warning(s).`)}`);
   } else {
-    console.log(`  ${pc.green(pc.bold('✔ All checks passed! Velix system is in optimal health.'))}`);
+    console.log(`  ${pc.green(pc.bold('✔ All checks passed! FLX system is in optimal health.'))}`);
   }
   log.blank();
 }
@@ -372,7 +372,7 @@ export async function doctorCommand() {
 export async function infoCommand() {
   showBanner();
   console.log(`  ${pc.bold('Environment:')}`);
-  console.log(`    Velix:     ${pc.cyan(`v${VERSION}`)}`);
+  console.log(`    FLX:     ${pc.cyan(`v${VERSION}`)}`);
   console.log(`    Node:      ${pc.dim(process.version)}`);
   console.log(`    Platform:  ${pc.dim(process.platform)}`);
   console.log(`    Arch:      ${pc.dim(process.arch)}`);
