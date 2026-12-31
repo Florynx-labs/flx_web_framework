@@ -61,9 +61,9 @@ export function generateDevToolsHtml(isDev: boolean, ctx: DevToolsContext = {}):
 @media(max-width:600px){#__flx-devtools-panel{left:8px;bottom:60px;width:calc(100vw - 16px)}#__flx-devtools-button{left:10px;bottom:10px}}
 </style>
 <div id="__flx-devtools">
-  <button id="__flx-devtools-button" type="button" aria-label="Open FLX DevTools" title="FLX DevTools v\${version}">FLX</button>
+  <button id="__flx-devtools-button" type="button" aria-label="Open FLX DevTools" title="FLX DevTools v${version}">FLX</button>
   <section id="__flx-devtools-panel" aria-label="FLX DevTools">
-    <header class="__flx-dt-head"><div><span class="__flx-dt-brand">FLX DevTools</span><span class="__flx-dt-badge">v\${version}</span></div><button class="__flx-dt-close" id="__flx-dt-close" type="button" aria-label="Close">×</button></header>
+    <header class="__flx-dt-head"><div><span class="__flx-dt-brand">FLX DevTools</span><span class="__flx-dt-badge">v${version}</span></div><button class="__flx-dt-close" id="__flx-dt-close" type="button" aria-label="Close">×</button></header>
     <nav class="__flx-dt-tabs" aria-label="Inspector sections">
       <button class="__flx-dt-tab" type="button" data-tab="route" aria-selected="true">Route</button>
       <button class="__flx-dt-tab" type="button" data-tab="performance" aria-selected="false">Performance</button>
@@ -93,13 +93,13 @@ export function generateDevToolsHtml(isDev: boolean, ctx: DevToolsContext = {}):
     </div>
     <div class="__flx-dt-content" data-panel="info">
       <p class="__flx-dt-label">Runtime environment</p>
-      <div class="__flx-dt-row"><span class="__flx-dt-key">Framework</span><span class="__flx-dt-value">FLX \${version}</span></div>
-      <div class="__flx-dt-row"><span class="__flx-dt-key">Node.js</span><span class="__flx-dt-value">\${nodeVersion}</span></div>
-      <div class="__flx-dt-row"><span class="__flx-dt-key">React</span><span class="__flx-dt-value">\${reactVersion}</span></div>
-      <div class="__flx-dt-row"><span class="__flx-dt-key">TypeScript</span><span class="__flx-dt-value">\${tsVersion}</span></div>
+      <div class="__flx-dt-row"><span class="__flx-dt-key">Framework</span><span class="__flx-dt-value">FLX ${version}</span></div>
+      <div class="__flx-dt-row"><span class="__flx-dt-key">Node.js</span><span class="__flx-dt-value">${nodeVersion}</span></div>
+      <div class="__flx-dt-row"><span class="__flx-dt-key">React</span><span class="__flx-dt-value">${reactVersion}</span></div>
+      <div class="__flx-dt-row"><span class="__flx-dt-key">TypeScript</span><span class="__flx-dt-value">${tsVersion}</span></div>
       <div class="__flx-dt-row"><span class="__flx-dt-key">Mode</span><span class="__flx-dt-value">Development</span></div>
     </div>
-    <footer class="__flx-dt-foot"><span>\${host}:\${port}</span><span id="__flx-dt-connection">HMR connecting…</span></footer>
+    <footer class="__flx-dt-foot"><span>${host}:${port}</span><span id="__flx-dt-connection">HMR connecting…</span></footer>
   </section>
 </div>
 <script>
