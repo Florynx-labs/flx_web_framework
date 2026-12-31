@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { VelixErrorBoundary } from '../VelixErrorBoundary.js';
+import { FlxErrorBoundary } from '../VelixErrorBoundary.js';
 
 // Suppress React's error boundary console.error spam in test output
 const originalError = console.error;
@@ -38,7 +38,7 @@ describe('VelixErrorBoundary', () => {
     expect(screen.getByText('Hello world')).toBeTruthy();
   });
 
-  it('renders VelixDefaultErrorPage when a child throws and no errorComponent provided', () => {
+  it('renders FlxDefaultErrorPage when a child throws and no errorComponent provided', () => {
     render(
       <VelixErrorBoundary errorComponent={null} routePath="/test">
         <Bomb shouldThrow={true} />
