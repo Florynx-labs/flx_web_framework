@@ -1,5 +1,8 @@
 # Dependencies
 node_modules/
+.pnpm-store/
+.turbo/
+.next/
 
 # Build output
 dist/
