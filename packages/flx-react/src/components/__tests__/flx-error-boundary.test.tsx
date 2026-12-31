@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { FlxErrorBoundary } from '../FlxErrorBoundary.js';
@@ -15,11 +15,16 @@ beforeAll(() => {
     originalError(...args);
   };
   it('shows nested error causes in development diagnostics', () => {
-    const cause = new Error('Database connection refused');
-    const error = new Error('Unable to load dashboard', { cause });
-    render(<FlxDefaultErrorPage error={error} reset={() => {}} routePath="/dashboard" />);
-    fireEvent.click(screen.getByText('Error causes (1)'));
-    expect(screen.getByText('Database connection refused')).toBeTruthy();
+    vi.stubEnv('NODE_ENV', 'development');
+    try {
+      const cause = new Error('Database connection refused');
+      const error = new Error('Unable to load dashboard', { cause });
+      render(<FlxDefaultErrorPage error={error} reset={() => {}} routePath="/dashboard" />);
+      fireEvent.click(screen.getByText('Error causes (1)'));
+      expect(screen.getByText('Database connection refused')).toBeTruthy();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 afterAll(() => { console.error = originalError; });
