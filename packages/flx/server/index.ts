@@ -204,20 +204,20 @@ export async function createServer(options: {
       }
 
       // ── Server actions ──
-      if (pathname === '/__velix/action' && req.method === 'POST') {
+      if (pathname === '/__flx/action' && req.method === 'POST') {
         await handleServerAction(req, res);
         return;
       }
 
-      // ── Velix internal assets ──
-      if (pathname === '/__velix/image') {
+      // ── FLX internal assets ──
+      if (pathname === '/__flx/image') {
         const { handleImageOptimization } = await import('./image-optimizer.js');
         await handleImageOptimization(req, res, projectRoot);
         return;
       }
 
-      if (pathname.startsWith('/__velix/')) {
-        await serveVelixInternal(pathname, req, res, projectRoot, isDev);
+      if (pathname.startsWith('/__flx/')) {
+        await serveFlxInternal(pathname, req, res, projectRoot, isDev);
         return;
       }
 
@@ -281,12 +281,7 @@ export async function createServer(options: {
   });
 
   if (isDev) {
-    let coreModule: any;
-    try {
-      coreModule = await import('@florynx-labs/flx-core');
-    } catch {
-      coreModule = await import('@teamvelix/velix-core');
-    }
+    const coreModule = await import('@florynx-labs/flx-core');
     const { createHMRServer } = coreModule;
     const hmr = createHMRServer(server as any, projectRoot);
     (server as unknown as { broadcastHMR: (msg: any) => void }).broadcastHMR = (msg) => {
@@ -615,21 +610,11 @@ async function handlePageRoute(
     ${routeStyles.map(s => `<link rel="stylesheet" href="${s}">`).join('\n    ')}
     `;
     // ── Resolve Error Boundaries ──
-    let coreModule: any;
-    try {
-      coreModule = await import('@florynx-labs/flx-core');
-    } catch {
-      coreModule = await import('@teamvelix/velix-core');
-    }
+    const coreModule = await import('@florynx-labs/flx-core');
     const { resolveErrorBoundary, getErrorBoundaryType } = coreModule;
 
-    let reactModule: any;
-    try {
-      reactModule = await import('@florynx-labs/flx-react');
-    } catch {
-      reactModule = await import('@teamvelix/velix-react');
-    }
-    const { VelixErrorBoundary, VelixDefaultErrorPage } = reactModule;
+    const reactModule = await import('@florynx-labs/flx-react');
+    const { FlxErrorBoundary, FlxDefaultErrorPage } = reactModule;
 
     const errorBoundary = resolveErrorBoundary(route.filePath, appDir, 'error');
     const notFoundBoundary = resolveErrorBoundary(route.filePath, appDir, 'not-found');
@@ -667,13 +652,13 @@ async function handlePageRoute(
       } else if (ErrorComponent) {
         pageElement = React.createElement(ErrorComponent as any, { error: err, reset: () => { } });
       } else {
-        pageElement = React.createElement(VelixDefaultErrorPage, { error: err, reset: () => { } });
+        pageElement = React.createElement(FlxDefaultErrorPage, { error: err, reset: () => { } });
       }
     }
 
     // Wrap with Error Boundary for client-side routing and hydration
     pageElement = React.createElement(
-      VelixErrorBoundary as any,
+      FlxErrorBoundary as any,
       {
         errorComponent: ErrorComponent as any,
         notFoundComponent: NotFoundComponent as any,
@@ -703,7 +688,7 @@ async function handlePageRoute(
 
     // Inject Head & Body (Surgical insertion)
     const headInjectionsHtml = `\n    ${headInjections}\n    `;
-    const hmrScript = isDev ? `\n    <script type="module">\n      import { initHMRClient, VelixDevOverlay } from '/__velix/hmr-client.js';\n      initHMRClient();\n    </script>` : '';
+    const hmrScript = isDev ? `\n    <script type="module">\n      import { initHMRClient } from '/__flx/hmr-client.js';\n      initHMRClient();\n    </script>` : '';
     const bodyInjectionsHtml = `\n    <div id="__velix-islands"></div>\n    ${hydrationScript}${devToolsHtml}${hmrScript}\n    `;
     if (finalHtml.includes('<html')) {
       // 1. Inject Head
@@ -762,9 +747,9 @@ async function handlePageRoute(
   }
 }
 
-async function serveVelixInternal(pathname: string, req: http.IncomingMessage, res: http.ServerResponse, projectRoot: string, isDev: boolean = false) {
+async function serveFlxInternal(pathname: string, req: http.IncomingMessage, res: http.ServerResponse, projectRoot: string, isDev: boolean = false) {
   // HMR endpoint for dev mode
-  if (pathname === '/__velix/hmr') {
+  if (pathname === '/__flx/hmr') {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -782,16 +767,16 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
     return;
   }
 
-  if (pathname === '/__velix/logo.webp') {
+  if (pathname === '/__flx/logo.webp') {
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
     // Check multiple possible locations for the logo
     const candidates = [
       path.join(__dirname, '..', 'assets', 'logo.webp'),
       path.join(__dirname, '..', '..', 'assets', 'logo.webp'),
-      path.join(process.cwd(), 'node_modules', '@teamvelix', 'velix', 'assets', 'logo.webp'),
-      path.join(process.cwd(), 'packages', 'velix', 'assets', 'logo.webp'),
-      path.join(process.cwd(), 'node_modules', 'velix', 'assets', 'logo.webp'),
+      path.join(process.cwd(), 'node_modules', '@florynx-labs', 'flx', 'assets', 'logo.webp'),
+      path.join(process.cwd(), 'packages', 'flx', 'assets', 'logo.webp'),
+      path.join(process.cwd(), 'node_modules', '@florynx-labs', 'flx', 'assets', 'logo.webp'),
       path.join(process.cwd(), 'public', 'favicon.webp'),
     ];
     const logoPath = candidates.find(p => fs.existsSync(p));
@@ -807,7 +792,7 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
 
   // HMR Client Serving
   // Look for: (1) pre-compiled dist file (npm installs), (2) monorepo src (dev)
-  if (pathname === '/__velix/hmr-client.js') {
+  if (pathname === '/__flx/hmr-client.js') {
     const __filenameHmr = fileURLToPath(import.meta.url);
     const __dirnameHmr = path.dirname(__filenameHmr);
     try {
@@ -816,11 +801,11 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
         path.join(__dirnameHmr, '..', 'dist', 'hmr-client.js'),
         path.join(__dirnameHmr, '..', 'hmr-client.js'),
         path.join(__dirnameHmr, 'hmr-client.js'),
-        path.join(projectRoot, 'node_modules', '@teamvelix', 'velix-react', 'dist', 'hmr-client.js'),
-        path.join(projectRoot, '..', 'packages', 'velix-react', 'dist', 'hmr-client.js'),
-        path.join(process.cwd(), 'node_modules', '@teamvelix', 'velix-react', 'dist', 'hmr-client.js'),
-        path.join(process.cwd(), '..', 'packages', 'velix-react', 'dist', 'hmr-client.js'),
-        path.join(process.cwd(), 'packages', 'velix-react', 'dist', 'hmr-client.js'),
+        path.join(projectRoot, 'node_modules', '@florynx-labs', 'flx-react', 'dist', 'hmr-client.js'),
+        path.join(projectRoot, '..', 'packages', 'flx-react', 'dist', 'hmr-client.js'),
+        path.join(process.cwd(), 'node_modules', '@florynx-labs', 'flx-react', 'dist', 'hmr-client.js'),
+        path.join(process.cwd(), '..', 'packages', 'flx-react', 'dist', 'hmr-client.js'),
+        path.join(process.cwd(), 'packages', 'flx-react', 'dist', 'hmr-client.js'),
       ];
       const distHmr = distCandidates.find(p => fs.existsSync(p));
       if (distHmr) {
@@ -831,13 +816,13 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
 
       // Fall back to building from source (monorepo / local dev)
       const srcCandidates = [
-        path.join(projectRoot, '..', 'packages', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-        path.join(projectRoot, 'packages', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-        path.join(process.cwd(), 'packages', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-        path.join(process.cwd(), '..', 'packages', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-        path.join(process.cwd(), 'node_modules', '@teamvelix', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-        path.join(__dirnameHmr, '..', '..', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
-        path.join(__dirnameHmr, '..', '..', 'packages', 'velix-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(projectRoot, '..', 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(projectRoot, 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(process.cwd(), 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(process.cwd(), '..', 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(process.cwd(), 'node_modules', '@florynx-labs', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(__dirnameHmr, '..', '..', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
+        path.join(__dirnameHmr, '..', '..', 'packages', 'flx-react', 'src', 'hmr', 'hmr-client.ts'),
       ];
       const hmrClientSrc = srcCandidates.find(p => fs.existsSync(p));
       if (!hmrClientSrc) {
@@ -845,7 +830,7 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
         // a MIME error (the <script type="module"> would block otherwise).
         logger.warn('HMR client source not found — serving no-op stub. Add dist/hmr-client.js to the package.');
         res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' });
-        res.end('// velix hmr-client not found — HMR disabled\nexport function initHMRClient() {}\nexport const VelixDevOverlay = { show(){}, hide(){}, showError(){}, showCompiling(){}, showSuccess(){} };\nexport default { initHMRClient, VelixDevOverlay };\n');
+        res.end('// velix hmr-client not found — HMR disabled\nexport function initHMRClient() {}\nexport const FlxDevOverlay = { show(){}, hide(){}, showError(){}, showCompiling(){}, showSuccess(){} };\nexport default { initHMRClient, FlxDevOverlay };\n');
         return;
       }
       const result = await esbuild.build({
@@ -865,19 +850,19 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
       logger.error('HMR Client build failed', hmrErr);
       // Still serve a module so the browser doesn't report a MIME type error
       res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' });
-      res.end(`// velix hmr-client build error: ${hmrErr.message}\nexport function initHMRClient() {}\nexport const VelixDevOverlay = { show(){}, hide(){}, showError(){}, showCompiling(){}, showSuccess(){} };\nexport default { initHMRClient, VelixDevOverlay };\n`);
+      res.end(`// velix hmr-client build error: ${hmrErr.message}\nexport function initHMRClient() {}\nexport const FlxDevOverlay = { show(){}, hide(){}, showError(){}, showCompiling(){}, showSuccess(){} };\nexport default { initHMRClient, FlxDevOverlay };\n`);
       return;
     }
   }
 
   // Dynamic Island Serving (Development only)
-  if (pathname.startsWith('/__velix/islands/') && pathname.endsWith('.js')) {
+  if (pathname.startsWith('/__flx/islands/') && pathname.endsWith('.js')) {
     if (!isDev) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('Not found: dynamic island bundling is disabled in production');
       return;
     }
-    const componentName = pathname.replace('/__velix/islands/', '').replace('.js', '');
+    const componentName = pathname.replace('/__flx/islands/', '').replace('.js', '');
     try {
       // Find the component file
       const searchDirs = [
@@ -931,8 +916,8 @@ async function serveVelixInternal(pathname: string, req: http.IncomingMessage, r
   }
 
   // React & ReactDOM Client serving
-  if (pathname === '/__velix/react.js' || pathname === '/__velix/react-dom-client.js') {
-    const dep = pathname === '/__velix/react.js' ? 'react' : 'react-dom/client';
+  if (pathname === '/__flx/react.js' || pathname === '/__flx/react-dom-client.js') {
+    const dep = pathname === '/__flx/react.js' ? 'react' : 'react-dom/client';
     try {
       const result = await esbuild.build({
         entryPoints: [dep],
