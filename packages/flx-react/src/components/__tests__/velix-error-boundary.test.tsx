@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { FlxErrorBoundary } from '../VelixErrorBoundary.js';
+import { FlxErrorBoundary } from '../FlxErrorBoundary.js';
 
 // Suppress React's error boundary console.error spam in test output
 const originalError = console.error;
@@ -9,7 +9,7 @@ beforeAll(() => {
   console.error = (...args: unknown[]) => {
     if (
       typeof args[0] === 'string' &&
-      (args[0].includes('Error boundaries') || args[0].includes('VelixErrorBoundary'))
+      (args[0].includes('Error boundaries') || args[0].includes('FlxErrorBoundary'))
     ) return;
     originalError(...args);
   };
@@ -28,23 +28,23 @@ class FakeNotFoundError extends Error {
   status = 404;
 }
 
-describe('VelixErrorBoundary', () => {
+describe('FlxErrorBoundary', () => {
   it('renders children normally when no error is thrown', () => {
     render(
-      <VelixErrorBoundary errorComponent={null} routePath="/test">
+      <FlxErrorBoundary errorComponent={null} routePath="/test">
         <div>Hello world</div>
-      </VelixErrorBoundary>
+      </FlxErrorBoundary>
     );
     expect(screen.getByText('Hello world')).toBeTruthy();
   });
 
   it('renders FlxDefaultErrorPage when a child throws and no errorComponent provided', () => {
     render(
-      <VelixErrorBoundary errorComponent={null} routePath="/test">
+      <FlxErrorBoundary errorComponent={null} routePath="/test">
         <Bomb shouldThrow={true} />
-      </VelixErrorBoundary>
+      </FlxErrorBoundary>
     );
-    // VelixDefaultErrorPage shows status code 500 for generic errors
+    // FlxDefaultErrorPage shows status code 500 for generic errors
     expect(screen.getByText('500')).toBeTruthy();
   });
 
@@ -53,9 +53,9 @@ describe('VelixErrorBoundary', () => {
       return <div>Custom: {error.message}</div>;
     }
     render(
-      <VelixErrorBoundary errorComponent={CustomError} routePath="/test">
+      <FlxErrorBoundary errorComponent={CustomError} routePath="/test">
         <Bomb shouldThrow={true} />
-      </VelixErrorBoundary>
+      </FlxErrorBoundary>
     );
     expect(screen.getByText('Custom: Boom!')).toBeTruthy();
   });
@@ -69,13 +69,13 @@ describe('VelixErrorBoundary', () => {
     }
 
     render(
-      <VelixErrorBoundary
+      <FlxErrorBoundary
         errorComponent={null}
         notFoundComponent={NotFoundUI}
         routePath="/test"
       >
         <NotFoundBomb />
-      </VelixErrorBoundary>
+      </FlxErrorBoundary>
     );
     expect(screen.getByText('404 Not Found UI')).toBeTruthy();
   });
@@ -89,9 +89,9 @@ describe('VelixErrorBoundary', () => {
     }
 
     const { getByText, queryByText } = render(
-      <VelixErrorBoundary errorComponent={CustomError} routePath="/test">
+      <FlxErrorBoundary errorComponent={CustomError} routePath="/test">
         <Bomb shouldThrow={true} />
-      </VelixErrorBoundary>
+      </FlxErrorBoundary>
     );
 
     // Error boundary catches the throw — Reset button should appear
