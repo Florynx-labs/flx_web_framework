@@ -103,7 +103,7 @@ export const FlxDevOverlay = {
   },
   showSuccess(duration: number) {
     clearTimer();
-    showStatus('Compiled', 'Ready in ' + Math.max(0, Math.round(duration)) + 'ms', 'success');
+    showStatus('Compiled', 'Ready in ' + Math.max(0, Math.round(duration)) + 'ms', 'success');\n    state.timeoutId = setTimeout(hide, 2000);
   },
   showError,
   hide,
