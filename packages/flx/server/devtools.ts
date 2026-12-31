@@ -139,7 +139,7 @@ export function generateDevToolsHtml(isDev: boolean, ctx: DevToolsContext = {}):
   var cls=0;observe('layout-shift',function(entries){entries.forEach(function(entry){if(!entry.hadRecentInput)cls+=entry.value;});root.querySelector('#__flx-dt-cls').textContent=cls.toFixed(3);});
   observe('navigation',function(entries){var entry=entries[0];if(entry)root.querySelector('#__flx-dt-ttfb').textContent=fmt(entry.responseStart-entry.requestStart);});
   var build=root.querySelector('#__flx-dt-build'),connection=root.querySelector('#__flx-dt-connection');
-  var socket;try{socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/__velix_hmr');}catch(_){}
+  var socket;try{socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/__flx_hmr');}catch(_){}
   if(socket){
     socket.addEventListener('open',function(){connection.textContent='HMR connected';});
     socket.addEventListener('close',function(){connection.textContent='HMR disconnected';});
