@@ -1,5 +1,5 @@
 /**
- * Velix v5 Error Pages
+ * FLX v5 Error Pages
  * Next.js-style error overlay with source frame inspector,
  * ignore-listed stack frame folding, multi-error pagination,
  * copy error button, and reflected XSS protection.
@@ -43,8 +43,8 @@ export function isIgnoredPath(filePath: string): boolean {
     normalized.startsWith('node:') ||
     normalized.includes('node:internal') ||
     normalized.includes('node_modules') ||
-    normalized.includes('packages/velix') ||
-    normalized.includes('@teamvelix') ||
+    normalized.includes('packages/flx/') ||
+    normalized.includes('@florynx-labs/') ||
     normalized.includes('/dist/') ||
     normalized.includes('internal/modules')
   );
@@ -149,7 +149,7 @@ export function getSourceSnippet(file: string, line: number, contextLines: numbe
 }
 
 /**
- * Generate a styled 404 error page — Velix branding
+ * Generate a styled 404 error page — FLX branding
  */
 export function generate404Page(pathname: string = '/'): string {
   const safePath = escapeHtml(pathname);
@@ -158,7 +158,7 @@ export function generate404Page(pathname: string = '/'): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Page Not Found | Velix v${VERSION}</title>
+    <title>404 — Page Not Found | FLX v${VERSION}</title>
     <link rel="icon" href="/favicon.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -208,7 +208,7 @@ export function generate500Page(options: ErrorPageOptions): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>500 - Internal Server Error | Velix</title>
+    <title>500 - Internal Server Error | FLX</title>
     <link rel="icon" href="/favicon.webp">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -283,7 +283,7 @@ export function generate500Page(options: ErrorPageOptions): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Error Overlay | Velix v${VERSION}</title>
+    <title>Error Overlay | FLX v${VERSION}</title>
     <link rel="icon" href="/favicon.webp">
     <style>
       :root {
@@ -654,7 +654,7 @@ export function generate500Page(options: ErrorPageOptions): string {
         <div class="dialog-header">
           <div class="header-left">
             <span class="error-badge" id="errorBadge">${escapeHtml(initialErr.title)}</span>
-            <span class="version-badge">Velix v${VERSION}</span>
+            <span class="version-badge">FLX v${VERSION}</span>
           </div>
           <div class="header-right">
             <span class="nav-counter" id="navCounter">1 of ${totalCount}</span>
@@ -714,7 +714,7 @@ export function generate500Page(options: ErrorPageOptions): string {
 
         <!-- Footer -->
         <div class="dialog-footer">
-          <span>Velix Development Overlay</span>
+          <span>FLX Development Overlay</span>
           <div class="footer-actions">
             <a href="https://velixcloud.io/docs" target="_blank" rel="noreferrer">Documentation</a>
             <a href="javascript:location.reload()">Reload Page</a>
