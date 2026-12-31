@@ -1,9 +1,9 @@
-# Velix Pack Architecture
+# FLX Pack Architecture
 
-Velix Pack is built around a modular pipeline:
+FLX Pack is built around a modular pipeline:
 
 ```text
-                Velix Pack
+                FLX Pack
                     │
                     ▼
               Entry Discovery
@@ -41,7 +41,7 @@ Velix Pack is built around a modular pipeline:
 2. **Module Graph**: Tracks dependencies, dependents, content hashes, and module types (`server`, `client`, `shared`).
 3. **Boundary Checker**: Enforces strict server/client separation rules.
 4. **Transform Pipeline**: TypeScript, TSX, CSS, and JSON transformation powered by esbuild.
-5. **FSCache**: Persistent filesystem caching in `.velix/cache/pack/`.
+5. **FSCache**: Persistent filesystem caching in ` .flx/cache/pack/`.
 6. **Code Splitter**: Route-based chunk generation.
 7. **Bundler**: Production bundle generator.
 8. **File Watcher**: Incremental rebuild trigger using chokidar.
