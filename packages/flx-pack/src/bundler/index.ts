@@ -2,7 +2,6 @@ import esbuild from 'esbuild';
 import path from 'path';
 import fs from 'fs';
 import { ModuleGraph } from '../graph/module-graph.js';
-import { Chunk } from './chunk.js';
 
 export interface BundlerOptions {
   projectRoot: string;
