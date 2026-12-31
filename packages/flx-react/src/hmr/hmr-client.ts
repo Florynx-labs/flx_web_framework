@@ -17,7 +17,7 @@ export function initHMRClient() {
 
   FlxDevOverlay.installStyles();
   const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const socket = new WebSocket(protocol + '//' + location.host + '/__velix_hmr');
+  const socket = new WebSocket(protocol + '//' + location.host + '/__flx_hmr');
   activeSocket = socket;
 
   socket.onopen = () => console.info('[FLX HMR] Connected');
@@ -31,7 +31,7 @@ export function initHMRClient() {
         break;
       case 'compile-done':
         FlxDevOverlay.showSuccess(data.duration);
-        window.setTimeout(() => FlxDevOverlay.hide(), 2000);
+        
         break;
       case 'compile-error':
         FlxDevOverlay.showError(data);
