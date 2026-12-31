@@ -87,7 +87,5 @@ export class Bundler {
         assetNames: 'assets/[name]-[hash]',
       });
     }
-
-
   }
 }
