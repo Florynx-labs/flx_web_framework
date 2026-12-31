@@ -1,13 +1,13 @@
-# Best Practices - Velix v5
+# Best Practices - FLX v5
 
-Best practices guide for developing with Velix.
+Best practices guide for developing with FLX.
 
 ## 🏗️ Project Structure
 
 ### Recommended Organization
 
 ```
-my-velix-app/
+my-flx-app/
 ├── app/
 │   ├── (auth)/
 │   │   ├── login/
@@ -29,7 +29,7 @@ my-velix-app/
 │   ├── db.ts
 │   └── utils.ts
 ├── public/
-├── velix.config.ts
+├── flx.config.ts
 └── tailwind.config.ts
 ```
 
@@ -88,7 +88,7 @@ my-velix-app/
 ## 📝 TypeScript
 
 - Type all functions
-- Use Velix types (`Metadata`, `PageProps`, etc.)
+- Use FLX types (`Metadata`, `PageProps`, etc.)
 - Avoid `any` as much as possible
 
 ## 🧪 Testing
