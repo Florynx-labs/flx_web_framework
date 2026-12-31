@@ -37,7 +37,7 @@ export class FlxPack {
     this.options = {
       projectRoot,
       appDir: options.appDir || path.join(projectRoot, 'app'),
-      outDir: options.outDir || (path.join(projectRoot, '.flx')),
+      outDir: options.outDir || path.join(projectRoot, '.flx'),
       mode: options.mode || 'development',
       minify: options.minify ?? false,
       sourcemap: options.sourcemap ?? true,
@@ -65,7 +65,7 @@ export class FlxPack {
     const violations = this.moduleGraph.checkBoundaries();
     if (violations.length > 0) {
       for (const v of violations) {
-        console.error(`ERROR [VELIX_PACK]\nServer module imported from client module.\nclient: ${v.clientModule}\nserver: ${v.serverModule}\n`);
+        console.error(`ERROR [FLX_PACK\nServer module imported from client module.\nclient: ${v.clientModule}\nserver: ${v.serverModule}\n`);
       }
       throw new Error(`[VELIX_PACK] Build failed due to ${violations.length} server/client boundary violation(s).`);
     }
@@ -184,7 +184,7 @@ export class FlxPack {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const fullPath = path.join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (!['node_modules', '.git', '.flx', '.velix', 'dist', 'coverage', '.next', '.turbo'].includes(entry.name)) {
+        if (!['node_modules', '.git', '.flx', '.velix', 'dist', 'coverage', '.next', '.turbo', '.cache'].includes(entry.name)) {
           results.push(...this.findSourceFiles(fullPath));
         }
       } else if (/\.(?:tsx?|jsx?)$/.test(entry.name) && !/\.d\.[cm]?ts$/i.test(entry.name)) {
