@@ -1,238 +1,74 @@
-# AGENT.md — Velix Codebase Guide
+# AGENT.md — FLX Web Framework
 
-> This file is the authoritative reference for AI agents and LLM coding assistants working in this repository.
-> Read it before making any changes.
+This file is the working guide for coding agents and maintainers in this repository. Read it before making changes.
 
----
+## Product identity
 
-## 1. Project Overview
+- Product: **FLX Web Framework**
+- Organization: **Florynx Labs**
+- CLI: `flx`
+- Main package: `@florynx-labs/flx`
+- Config filename: `flx.config.ts`
+- Build output/cache directory: `.flx/`
+- Do not introduce the former product name into new code, docs, package names, generated templates, or user-facing output. Historical migration notes may mention it only to explain the transition.
 
-**Velix v5.3** is a full-stack React 19 framework built for performance, SEO, and developer experience.
-It ships as a **pnpm monorepo** with clean separation between server and client code.
+## Repository layout
 
-Key design goals:
-- Zero config to start (`npx create-velix-app@latest`)
-- `server/` convention — never mix UI and backend
-- Islands Architecture for minimal JS
-- Smart multi-layer caching with `ICacheAdapter`
-- First-class TypeScript strict mode throughout
-
----
-
-## 2. Monorepo Structure
-
-```
-velix/                          ← workspace root
-├── packages/
-│   ├── velix/                  ← core framework (server, router, cache, plugins, devtools)
-│   │   ├── server/             ← HTTP server, DevTools injection, HMR WS
-│   │   ├── router/             ← async modular router (Scanner → Parser → Matcher → Tree Builder)
-│   │   ├── actions/            ← server actions (Zod-validated mutations)
-│   │   ├── build/              ← esbuild pipeline
-│   │   ├── client/             ← client runtime (hydration, navigation)
-│   │   ├── islands/            ← partial hydration runtime
-│   │   ├── middleware/         ← middleware execution chain
-│   │   ├── metadata/           ← SEO / Open Graph helpers
-│   │   ├── plugins/            ← plugin system (tailwind, ai, etc.)
-│   │   └── runtime/            ← dev/build entry points
-│   ├── velix-pack/             ← @teamvelix/velix-pack — incremental build engine (0.1.0-beta.1)
-│   ├── velix-core/             ← framework-agnostic core (ICacheAdapter, RequestDeduplicator)
-│   ├── velix-react/            ← React 19 bindings (hooks, SSR, error pages, HMR overlay)
-│   │   ├── src/components/     ← VelixDefaultErrorPage
-│   │   └── src/hmr/            ← VelixDevOverlay, HMR client
-│   ├── velix-cli/              ← CLI (velix dev / build / start)
-│   ├── cache-redis/            ← @velix/cache-redis — distributed cache via ioredis + Lua + Pub/Sub
-│   └── create-velix-app/       ← npx create-velix-app scaffolder
-│       └── src/index.ts        ← full template generator (landing page, blog, minimal)
-├── website/                    ← documentation site
-├── test/                       ← integration tests
-├── scripts/                    ← maintenance scripts (loc.js, fix-error.js)
-├── ARCHITECTURE.md             ← deep-dive on request lifecycle & caching
-└── AGENT.md                    ← this file
+```text
+packages/
+  flx/               Main framework and runtime
+  flx-core/          Framework-agnostic primitives
+  flx-react/         React bindings and hydration
+  flx-cli/           flx command-line interface
+  flx-pack/          Incremental bundler (experimental)
+  flx-cache-redis/   Redis cache adapter
+  create-flx-app/    Project scaffolder
+website/             Documentation website
+templates/           Starter templates
+docs/                Framework documentation
+scripts/             Repository maintenance scripts
 ```
 
-### User-app conventions (generated templates)
+## Development
 
-```
-my-app/
-├── app/                        ← React UI — never import server/ here
-│   ├── layout.tsx              ← root layout
-│   ├── page.tsx                ← home route (/)
-│   └── globals.css             ← CSS tokens + keyframes
-├── server/                     ← server-only — never bundled for browser
-│   ├── api/                    ← REST endpoints: export function GET/POST/...()
-│   ├── loaders/                ← defineLoader(async ({ params, request }) => data)
-│   └── actions/                ← defineAction(schema, async (data) => result)
-├── components/                 ← shared UI components
-├── public/                     ← static assets
-└── velix.config.ts             ← defineConfig({ app, server, seo, plugins })
-```
-
----
-
-## 3. Code Conventions
-
-### TypeScript
-- **strict: true** everywhere — no `any` escapes without explicit comment
-- All exports are typed; use `InferLoaderData<typeof loader>` in pages
-- `tsconfig.json` uses `"moduleResolution": "bundler"`, `"jsx": "react-jsx"`
-
-### Imports
-- Internal workspace packages: `import { x } from 'velix/server'` or `from '@teamvelix/velix-core'`
-- Workspace dependencies declared as `"workspace:*"` in `package.json`
-- Avoid deep internal imports across package boundaries — use each package's `index.ts` surface
-
-### File naming
-- Components: `PascalCase.tsx`
-- Server modules: `kebab-case.ts` or `camelCase.loader.ts`
-- Test files: `*.test.ts` or `*.spec.ts` beside source
-
-### Commits
-- Conventional commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `perf:`
-- Scope optional: `feat(router):`, `fix(cache):`
-
----
-
-## 4. Development Commands
+Use the package manager version pinned in the root `package.json`.
 
 ```bash
-# Install dependencies (pnpm workspace)
 pnpm install
-
-# Run dev server (monorepo — starts velix runtime)
 pnpm dev
-# or from a user app:
-npx velix dev
-
-# Build all packages
-pnpm build:packages
-
-# Type-check without emit
 pnpm typecheck
-
-# Run all tests (vitest)
-pnpm test
-
-# Watch tests
-pnpm test:watch
-
-# Lint
 pnpm lint
-
-# Format
-pnpm format
-
-# Lines of code report
-pnpm loc
+pnpm test
+pnpm build:packages
 ```
 
----
+Check each package's `package.json` before assuming a script exists. Do not claim a command passed unless it was actually run and its output inspected.
 
-## 5. Request Lifecycle (summary)
+## Engineering rules
 
-```
-HTTP Request
-  → Middleware chain (auth, rate-limit, redirects)
-  → Async Router match (Scanner → Parser → Matcher → Tree Builder)
-  → VelixCache check (ICacheAdapter, tag-based)
-      ↳ HIT  → stream cached response
-      ↳ MISS → RequestDeduplicator (merges inflight identical requests)
-                → Loader(s) execute on server
-                → React 19 SSR / RSC render
-                → Cache store (TTL + tags)
-  → Stream response to client
-```
+- TypeScript strictness and explicit public types are expected.
+- Keep imports within declared package exports; avoid reaching into another package's private source.
+- Server-only modules must never be imported into browser-facing code.
+- Preserve cache adapter contracts and request deduplication behavior.
+- Keep request hot paths asynchronous; avoid synchronous filesystem work there.
+- Do not silently swallow errors or weaken validation to make tests pass.
+- Do not add compatibility aliases for retired product branding.
+- Update tests and docs whenever a public API or generated project convention changes.
+- Never describe an experimental feature as stable without test evidence and an explicit release decision.
 
-### Critical invariants — never break these:
-- **`ICacheAdapter`** is the only allowed cache interface. Do not bypass it with direct `Map` or module-level state for request caching.
-- **`RequestDeduplicator`** prevents cache stampedes. Loaders must be idempotent.
-- **The async router** is non-blocking. Do not introduce synchronous FS reads in the hot path (`Scanner`, `Matcher`).
-- **`server/` is server-only** — tree-shaking relies on this. Never import `server/` from `app/`.
+## Current product principles
 
----
+1. Correctness before feature count.
+2. Small, explicit public APIs.
+3. Predictable production builds.
+4. Secure server/client boundaries.
+5. Fast developer feedback.
+6. Documentation that matches shipped behavior.
 
-## 6. Official Velix Color Palette (v5.3 Identity)
+## Contribution workflow
 
-### Velix Green (primary brand accent)
-
-| Token | Hex | Usage |
-|---|---|---|
-| `--velix-accent` | `#00e87a` | Primary brand accent, CTA buttons, active states, highlights |
-| `--velix-bg` | `#0a0a0a` | Page / app background |
-| `--velix-surface` | `#111211` | Panels, cards, containers |
-| `--velix-border` | `#1e201e` | Borders, subtle dividers |
-| `--velix-muted` | `#6b7068` | Muted text, secondary labels |
-| `--velix-text` | `#e8ebe5` | Primary foreground text |
-
----
-
-## 7. Color Rules — MUST READ
-
-### ✅ Strictly use the Velix green palette for official website & brand identity:
-- Main background: `#0a0a0a`
-- Surface/cards: `#111211`
-- Brand accent: `#00e87a`
-- Borders: `#1e201e`
-- Primary text: `#e8ebe5`
-- Fonts: Geist, Geist Mono
-
-### ❌ Never introduce blue or cyan as dominant brand accents on the website.
-
-### Pattern reference from DevTools (source):
-
-```css
-/* ✅ Correct — brand blue */
-.__vdt-tab.active  { border-bottom-color: #2563EB; color: #2563EB; }
-.__vdt-row-right   { color: #2563EB; }
-.__vdt-conn-dot    { background: #2563EB; }
-.__vdt-dev-badge   { border: 1px solid #2563EB; color: #38BDF8; }
-.__vdt-pill-green  { color: #38BDF8; border: 1px solid #2563EB; } /* named "green" but is blue */
-.__vdt-dot-good    { background: #2563EB; }
-
-/* ✅ Correct — semantic success only */
-.vdt-idle          { border-color: #22D3EE; }  /* idle state, not brand */
-```
-
----
-
-## 8. Plugin System
-
-Plugins are registered in `velix.config.ts`:
-
-```ts
-import { defineConfig, tailwindPlugin } from "@teamvelix/velix";
-
-export default defineConfig({
-  plugins: [tailwindPlugin()],
-});
-```
-
-- Plugins live in `packages/velix/plugins/`
-- Each plugin implements the `VelixPlugin` interface from `velix-core`
-- Do not add side-effects at module import time inside plugins
-
----
-
-## 9. Testing
-
-- Test runner: **Vitest** (`vitest.config.ts` at root)
-- DOM environment: **jsdom**
-- Coverage: `@vitest/coverage-v8`
-- Tests live in `packages/*/tests/` or `test/` at root
-
-```bash
-pnpm test           # run all tests once
-pnpm test:watch     # interactive watch
-```
-
----
-
-## 10. CI / Benchmarks
-
-- GitHub Actions workflows in `.github/`
-- PR checks: typecheck → lint → test → build:packages
-- No benchmark suite yet — performance is validated manually via DevTools Web Vitals panel
-
----
-
-*Last updated: 2026-07-11 · Generated by Antigravity agent*
+- Use focused branches and conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `test:`).
+- Add or update regression tests for behavior changes.
+- Run the relevant package tests, then the full validation suite.
+- Include reproduction steps and test output in pull requests.
+- Do not change release versions or publish packages as part of routine refactoring without an explicit release plan.
