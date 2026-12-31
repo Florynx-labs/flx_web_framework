@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { FlxErrorBoundary } from '../FlxErrorBoundary.js';
+import { FlxDefaultErrorPage } from '../FlxDefaultErrorPage.js';
 
 // Suppress React's error boundary console.error spam in test output
 const originalError = console.error;
@@ -13,6 +14,13 @@ beforeAll(() => {
     ) return;
     originalError(...args);
   };
+  it('shows nested error causes in development diagnostics', () => {
+    const cause = new Error('Database connection refused');
+    const error = new Error('Unable to load dashboard', { cause });
+    render(<FlxDefaultErrorPage error={error} reset={() => {}} routePath="/dashboard" />);
+    fireEvent.click(screen.getByText('Error causes (1)'));
+    expect(screen.getByText('Database connection refused')).toBeTruthy();
+  });
 });
 afterAll(() => { console.error = originalError; });
 
