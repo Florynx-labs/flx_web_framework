@@ -36,8 +36,8 @@ describe('Error Pages & Dev Overlay (Section 2)', () => {
   it('correctly classifies internal node and velix frames as ignored', () => {
     expect(isIgnoredPath('node:internal/process/task_queues:83:21')).toBe(true);
     expect(isIgnoredPath('/home/user/project/node_modules/react/index.js')).toBe(true);
-    expect(isIgnoredPath('/home/user/project/packages/velix/server/index.ts')).toBe(true);
-    expect(isIgnoredPath('/home/user/project/@teamvelix/velix-core/dist/index.js')).toBe(true);
+    expect(isIgnoredPath('/home/user/project/packages/flx/server/index.ts')).toBe(true);
+    expect(isIgnoredPath('/home/user/project/@florynx-labs/flx-core/dist/index.js')).toBe(true);
 
     expect(isIgnoredPath('/home/user/project/app/page.tsx')).toBe(false);
     expect(isIgnoredPath('/home/user/project/components/Header.tsx')).toBe(false);
@@ -90,12 +90,19 @@ describe('Error Pages & Dev Overlay (Section 2)', () => {
       isDev: true,
     });
 
-    expect(html).toContain('velix-overlay-backdrop');
+    expect(html).toContain('flx-overlay-backdrop');
     expect(html).toContain('Copy Error');
     expect(html).toContain('Show 1 ignore-listed frames');
     expect(html).toContain('Open in editor');
     expect(html).toContain('vscode://file/');
     expect(html).toContain('/docs');
+  });
+
+  it('escapes script-closing payloads before embedding error data in the page', () => {
+    const payload = '</script><script>window.__xss = true</script>';
+    const html = generate500Page({ statusCode: 500, title: 'Unsafe error', message: payload, isDev: true });
+    expect(html).not.toContain(payload);
+    expect(html).toContain('\\u003c/script\\u003e');
   });
 
   it('generates clean production 500 page when isDev is false', () => {

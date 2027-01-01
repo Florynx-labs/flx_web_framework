@@ -1,5 +1,2 @@
-/**
- * FLX version — single source of truth.
- * Published by Florynx Labs.
- */
-export const VERSION = '1.0.0';
+/** FLX version — single source of truth. */
+export const VERSION = '27.0.0';

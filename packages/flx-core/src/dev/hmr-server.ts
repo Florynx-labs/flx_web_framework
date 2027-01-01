@@ -24,7 +24,7 @@ export function createHMRServer(
   projectRoot: string,
   options?: HMRServerOptions
 ) {
-  const wss = new WebSocketServer({ server: httpServer, path: '/__velix_hmr' });
+  const wss = new WebSocketServer({ server: httpServer, path: '/__flx_hmr' });
   const clients = new Set<WebSocket>();
 
   wss.on('connection', (ws) => {
@@ -34,7 +34,7 @@ export function createHMRServer(
   });
 
   const watcher = chokidar.watch(projectRoot, {
-    ignored: /node_modules|\.velix|dist|\.git/,
+    ignored: /node_modules|\.flx|\.git|\.next|dist|coverage/,
     persistent: true,
     ignoreInitial: true,
   });
