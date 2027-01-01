@@ -17,7 +17,7 @@ export class FileWatcher {
 
   public start(events: WatcherEvents): void {
     this.watcher = chokidar.watch(this.watchPaths, {
-      ignored: /(^|[\/\\])\..|node_modules|\.velix|dist/,
+      ignored: /(^|[\/\\])(?:\.|node_modules|dist|coverage|\.next|\.turbo)/,
       persistent: true,
       ignoreInitial: true,
     });

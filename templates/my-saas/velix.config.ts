@@ -1,7 +1,7 @@
-import { defineConfig, tailwindPlugin } from "@teamvelix/velix";
+import { defineConfig, tailwindPlugin } from "@florynx-labs/flx";
 
 export default defineConfig({
-  app: { name: "VelixDesk" },
+  app: { name: "FLXDesk" },
   server: { port: 3001, host: "localhost" },
   seo: { sitemap: true, robots: true, openGraph: true },
   favicon: "/favicon.webp",

@@ -1,6 +1,6 @@
-# Velix v5 Documentation
+# FLX v5 Documentation
 
-Welcome to the official Velix v5 documentation! 🚀
+Welcome to the official FLX v5 documentation! 🚀
 
 ## 📚 Guides
 
@@ -23,7 +23,7 @@ Welcome to the official Velix v5 documentation! 🚀
 ### Installation
 
 ```bash
-npx create-velix-app@latest my-app
+npx create-flx-app@latest my-app
 cd my-app
 npm install
 npm run dev
@@ -32,7 +32,7 @@ npm run dev
 ### Basic Structure
 
 ```
-my-velix-app/
+my-flx-app/
 ├── app/
 │   ├── page.tsx          # Home page
 │   ├── layout.tsx        # Root layout
@@ -42,7 +42,7 @@ my-velix-app/
 │   └── todo/
 │       └── todo.action.ts # Server action
 ├── public/
-├── velix.config.ts
+├── flx.config.ts
 └── package.json
 ```
 
@@ -52,7 +52,7 @@ my-velix-app/
 
 **Server Actions** - For mutations and component-related actions:
 ```typescript
-import { serverAction } from '@teamvelix/velix';
+import { serverAction } from '@florynx-labs/flx';
 
 export const addTodo = serverAction(async (text: string) => {
   const todo = await db.todos.create({ text });
@@ -62,7 +62,7 @@ export const addTodo = serverAction(async (text: string) => {
 
 **API Routes** - For public HTTP endpoints:
 ```typescript
-import { json } from 'velix';
+import { json } from 'flx';
 
 export function GET(request: Request) {
   return json({ message: 'Hello API' });
@@ -96,7 +96,7 @@ export default function Counter() {
 
 ```typescript
 // server/todo/todo.action.ts
-import { serverAction, revalidatePath } from 'velix';
+import { serverAction, revalidatePath } from 'flx';
 
 export const addTodo = serverAction(async (text: string) => {
   const todo = await db.todos.create({ text });
@@ -160,10 +160,10 @@ export async function DELETE(request: Request, { params }) {
 
 ## 🔧 Configuration
 
-### velix.config.ts
+### flx.config.ts
 
 ```typescript
-import { defineConfig } from 'velix';
+import { defineConfig } from 'flx';
 
 export default defineConfig({
   port: 3000,
@@ -179,7 +179,7 @@ export default defineConfig({
 
 ## 🎨 Styling
 
-Velix supporte Tailwind CSS par défaut :
+FLX supporte Tailwind CSS par défaut :
 
 ```typescript
 export default function Button() {
@@ -210,23 +210,23 @@ API_KEY=your-secret-key
 
 ## 📦 Official Plugins
 
-- **velix-ai** - Native AI integration (In Development)
-- **velix-auth** - Zero-config authentication (Planned)
-- **velix-analytics** - Privacy-first analytics (Planned)
-- **velix-db** - Type-safe mini-ORM (Planned)
+- **flx-ai** - Native AI integration (In Development)
+- **flx-auth** - Zero-config authentication (Planned)
+- **flx-analytics** - Privacy-first analytics (Planned)
+- **flx-db** - Type-safe mini-ORM (Planned)
 
 ## 🤝 Contributing
 
-Velix is open-source! Check our [GitHub](https://github.com/velix/velix) to contribute.
+FLX is open-source! Check our [GitHub](https://github.com/flx/flx) to contribute.
 
 ## 📞 Support
 
-- **Documentation** : [teamvelix.vercel.app](https://teamvelix.vercel.app)
-- **Discord** : [discord.gg/velix](https://discord.gg/velix)
-- **GitHub Issues** : [github.com/velix/velix/issues](https://github.com/velix/velix/issues)
+- **Documentation** : [teamflx.vercel.app](https://teamflx.vercel.app)
+- **Discord** : [discord.gg/flx](https://discord.gg/flx)
+- **GitHub Issues** : [github.com/flx/flx/issues](https://github.com/flx/flx/issues)
 
 ---
 
-**Velix v5.0.0** - Built with ❤️ by the Velix Team
+**FLX v5.0.0** - Built with ❤️ by the FLX Team
 
-**Velix v5.0.0** - Built with ❤️ by the Velix Team
+**FLX v5.0.0** - Built with ❤️ by the FLX Team

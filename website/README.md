@@ -1,14 +1,14 @@
-# Velix Framework Website
+# FLX Framework Website
 
-Official website for the Velix v5 framework — built with Velix itself.
+Official website for the FLX v5 framework — built with FLX itself.
 
 ## 🚀 Live Site
 
-Visit: [velix.dev](https://velix.dev) *(coming soon)*
+Visit: [flx.dev](https://flx.dev) *(coming soon)*
 
 ## 📦 Tech Stack
 
-- **Framework**: Velix (see `package.json` for the installed version)
+- **Framework**: FLX (see `package.json` for the installed version)
 - **Styling**: Tailwind CSS v4
 - **Fonts**: Inter + JetBrains Mono (Google Fonts)
 - **Deployment**: Vercel
@@ -48,7 +48,7 @@ website/
 ├── server/
 │   └── api/
 │       └── hello.ts        # Example API route
-├── velix.config.ts         # Velix configuration
+├── flx.config.ts         # FLX configuration
 ├── vercel.json             # Vercel deployment config
 └── package.json
 ```
@@ -56,11 +56,11 @@ website/
 ## 🎨 Brand Colors
 
 ```css
---color-velix-deep: #0B1120   /* Deep navy background */
---color-velix-dark: #0F172A   /* Dark slate */
---color-velix-accent: #2563EB /* Blue accent */
---color-velix-cyan: #22D3EE   /* Cyan highlight */
---color-velix-glow: #38BDF8   /* Glow effect */
+--color-flx-deep: #0B1120   /* Deep navy background */
+--color-flx-dark: #0F172A   /* Dark slate */
+--color-flx-accent: #2563EB /* Blue accent */
+--color-flx-cyan: #22D3EE   /* Cyan highlight */
+--color-flx-glow: #38BDF8   /* Glow effect */
 ```
 
 ## 🌐 Deployment to Vercel
@@ -97,10 +97,10 @@ No environment variables required for basic deployment.
 
 ## 🔧 Configuration
 
-The site uses Velix's built-in Tailwind CSS plugin. Configuration is in:
-- `velix.config.ts` — Framework settings
+The site uses FLX's built-in Tailwind CSS plugin. Configuration is in:
+- `flx.config.ts` — Framework settings
 - `app/globals.css` — Tailwind theme and custom styles
 
 ## 📄 License
 
-MIT © Velix Team
+MIT © FLX Team

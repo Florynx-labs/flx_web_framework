@@ -1,9 +1,9 @@
-# Troubleshooting Velix Pack
+# Troubleshooting FLX Pack
 
 ## Server module imported from client module error
 
 ```text
-ERROR [VELIX_PACK]
+ERROR [FLX_PACK]
 
 Server module imported from client module.
 
@@ -15,8 +15,8 @@ server: server/db.ts
 
 ## Clearing Cache
 
-To clear Velix Pack build cache:
+To clear FLX Pack build cache:
 
 ```bash
-rm -rf .velix/cache/pack
+rm -rf .flx/cache/pack
 ```

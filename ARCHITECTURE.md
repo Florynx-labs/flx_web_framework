@@ -1,64 +1,76 @@
-# Velix Architecture
+# FLX Web Framework Architecture
 
-This document describes the high-level architecture of Velix, the request lifecycle, and our internal module design. Understanding this is crucial for core maintainers and contributors.
+This document describes the current high-level architecture of FLX Web Framework. It is an orientation guide; package source and tests remain authoritative when implementation details differ.
 
-## High-Level Architecture
-
-Velix is divided into several decoupled packages within the monorepo:
+## Package boundaries
 
 ```mermaid
 graph TD
-    A[velix CLI / Build] --> B(velix-core)
-    A --> P(@teamvelix/velix-pack)
-    B --> C{Cache Interface}
-    C --> D(Memory Cache)
-    C --> E(@velix/cache-redis)
-    A --> F(velix-react)
-    B --> G(Modular Router)
-    F --> H[React 19]
+  CLI["@florynx-labs/flx-cli"] --> FLX["@florynx-labs/flx"]
+  FLX --> CORE["@florynx-labs/flx-core"]
+  FLX --> REACT["@florynx-labs/flx-react"]
+  PACK["@florynx-labs/flx-pack"] --> CORE
+  REDIS["@florynx-labs/flx-cache-redis"] --> CORE
+  REACT --> R["React 19"]
 ```
 
-- **`velix-core`**: The backbone of the framework. It handles the non-blocking async router, the server environment, caching interfaces, and middleware execution. It is framework-agnostic at its core.
-- **`velix-react`**: The React bindings. Provides hooks like `useAction`, `useLoaderData`, and the integration layer for React 19's Server Components and Islands architecture.
-- **`@velix/cache-redis`**: A robust, atomic cache adapter using `ioredis`, ensuring consistency in multi-instance (serverless or container) deployments via Lua scripts and Pub/Sub.
+- **flx** is the application-facing framework package. It composes routing, configuration, server runtime, rendering, metadata, actions, middleware, and build integration.
+- **flx-core** contains shared primitives, including route and API manifests, cache contracts, request deduplication, middleware types, and server utilities.
+- **flx-react** contains React-specific bindings, client hydration, hooks, and error UI.
+- **flx-cli** exposes the `flx` developer command.
+- **flx-pack** provides the incremental bundling pipeline. Treat it as experimental unless the current release documentation explicitly marks a capability stable.
+- **flx-cache-redis** provides a Redis-backed cache adapter.
 
-## The Request Lifecycle
+## Request lifecycle
 
-When a request enters a Velix server, it follows a strict, predictable pipeline:
+At a high level, an application request moves through these stages:
 
-1. **Incoming Request**: The raw HTTP request hits the Node.js / Edge server adapter.
-2. **Middleware Phase**: Global middleware executes (auth checks, rate limiting, redirects).
-3. **Router Matching**: The async modular router matches the URL to the corresponding tree node.
-4. **Cache Check**: The `VelixCache` wrapper checks if a valid response exists. If it does, and no mutation is detected, the cached response is served immediately.
-5. **Data Fetching (Loaders)**: For dynamic pages or cache misses, the associated `loader` runs on the server. `RequestDeduplicator` ensures that concurrent identical requests share the same loader promise.
-6. **React Rendering**: `velix-react` renders the component tree to HTML or a React Flight stream (RSC).
-7. **Response**: The final payload is streamed back to the client.
+1. The Node.js runtime receives the HTTP request.
+2. Configured middleware runs.
+3. The router resolves the request against the generated route manifest.
+4. The framework evaluates cache policy and request deduplication where configured.
+5. Server loaders and route handlers execute.
+6. The React adapter renders the route using the supported server-rendering path.
+7. The runtime returns the response and associated headers.
 
-## Modular Async Router
+The exact ordering and streaming behavior are defined by the runtime implementation and its integration tests.
 
-The Velix router is fully asynchronous and non-blocking, designed to scale with thousands of routes without freezing the Node.js event loop during HMR or startup.
+## Routing
 
-It is split into four distinct modules:
-- **Scanner**: Recursively scans the `app/` directory asynchronously.
-- **Parser**: Extracts dynamic segments and metadata.
-- **Matcher**: Evaluates incoming URLs against the parsed route definitions.
-- **Tree Builder**: Constructs the hierarchical route tree for nested layouts.
+The framework uses the application's `app/` directory as the route source. Route scanning, parsing, matching, and tree construction are separated into dedicated modules in the core package. Nested layouts and dynamic route segments are represented in the route manifest.
 
-## Caching Strategy
+## Server/client boundary
 
-Velix implements an extensible caching architecture based on the `ICacheAdapter` interface.
+Application UI belongs in `app/` and shared UI components belong in `components/`. Server-only handlers and data access belong in `server/` (API routes, loaders, and actions). Do not import server-only modules into browser-facing code.
 
-- **Deduplication**: `RequestDeduplicator` prevents cache stampedes by merging identical inflight requests.
-- **Memory vs Redis**: The default is an in-memory cache, suitable for single-instance apps. For enterprise deployments, `@velix/cache-redis` provides distributed caching with atomic invalidation using Lua scripts and real-time HMR syncing via Redis Pub/Sub.
-- **Tag-based Invalidation**: Cache entries can be tagged. Velix can atomically invalidate all entries sharing a specific tag (e.g., clearing all "posts" cache when a new post is published).
+## Caching
 
-## File System Routing Rules
+Caching is built around the cache adapter contract rather than direct application-level global state. The core package provides cache abstractions and request deduplication; adapters can implement storage-specific behavior. The Redis adapter is an optional package and requires a separately managed Redis service.
 
-Velix enforces a strict separation between client code and server logic:
-- `app/`: Client and Server UI (React). Follows standard file-based routing (`page.tsx`, `layout.tsx`).
-- `server/`: Server-only logic. Code here is **never** bundled for the browser.
-  - `server/api/`: REST/GraphQL endpoints.
-  - `server/loaders/`: Data fetching for SSR.
-  - `server/actions/`: Server Actions for mutations (powered by Zod validation).
+Cache correctness depends on key design, TTLs, tag invalidation, and mutation behavior. These concerns must be covered by tests before production use.
 
-This strict boundary guarantees that server secrets are never leaked and keeps the client bundle exceptionally small.
+## Build and development tooling
+
+The CLI starts development and production workflows and exposes diagnostics and generators. FLX Pack maintains a module graph and incremental transform/build pipeline. Its maturity and support guarantees must be read from the current release notes; do not assume experimental build paths are production-ready.
+
+## Important constraints
+
+- Keep server-only code out of client bundles.
+- Keep package boundaries explicit and import through supported package exports.
+- Avoid synchronous filesystem work in request hot paths.
+- Preserve cache adapter contracts and request deduplication semantics.
+- Treat generated declarations and coverage reports as build artifacts, not as source-of-truth documentation.
+- Do not document planned functionality as implemented functionality.
+
+## Validation
+
+Run the repository's current scripts before proposing a release:
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build:packages
+```
+
+A successful documentation or branding update is not evidence that the framework is stable. Stability claims require a separate audit and reproducible test results.

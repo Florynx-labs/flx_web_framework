@@ -1,5 +1,6 @@
 import path from 'path';
 import fs from 'fs';
+import crypto from 'node:crypto';
 import { Resolver } from './resolver/index.js';
 import { ModuleGraph } from './graph/module-graph.js';
 import { TransformPipeline } from './transform/index.js';
@@ -16,7 +17,7 @@ export { ModuleGraph } from './graph/module-graph.js';
 export { CacheManager } from './cache/index.js';
 export { formatBuildStats } from './analyzer/index.js';
 
-export class VelixPack {
+export class FlxPack {
   private options: Required<PackOptions>;
   private resolver: Resolver;
   private moduleGraph: ModuleGraph;
@@ -36,7 +37,7 @@ export class VelixPack {
     this.options = {
       projectRoot,
       appDir: options.appDir || path.join(projectRoot, 'app'),
-      outDir: options.outDir || (fs.existsSync(path.join(projectRoot, '.velix')) ? path.join(projectRoot, '.velix') : path.join(projectRoot, '.flx')),
+      outDir: options.outDir || path.join(projectRoot, '.flx'),
       mode: options.mode || 'development',
       minify: options.minify ?? false,
       sourcemap: options.sourcemap ?? true,
@@ -64,12 +65,12 @@ export class VelixPack {
     const violations = this.moduleGraph.checkBoundaries();
     if (violations.length > 0) {
       for (const v of violations) {
-        console.error(`ERROR [VELIX_PACK]\nServer module imported from client module.\nclient: ${v.clientModule}\nserver: ${v.serverModule}\n`);
+        console.error(`ERROR [FLX_PACK]\nServer module imported from client module.\nclient: ${v.clientModule}\nserver: ${v.serverModule}\n`);
       }
-      throw new Error(`[VELIX_PACK] Build failed due to ${violations.length} server/client boundary violation(s).`);
+      throw new Error(`[FLX_PACK] Build failed due to ${violations.length} server/client boundary violation(s).`);
     }
 
-    const chunks = await this.bundler.bundle(this.moduleGraph);
+    await this.bundler.bundle(this.moduleGraph);
     const cacheStats = this.cache.getStats();
     const modules = Array.from(this.moduleGraph.getAllModules().values());
     const outputSizes = this.measureClientOutput();
@@ -88,9 +89,6 @@ export class VelixPack {
       asyncJsSize: outputSizes.asyncBytes,
     };
 
-    // Keep the splitter result observable through stats while avoiding unused
-    // planning data in the public result contract.
-    void chunks;
     return this.stats;
   }
 
@@ -159,15 +157,14 @@ export class VelixPack {
     this.processingSet.add(filePath);
     try {
       const relativeId = this.moduleGraph.toRelativeId(filePath);
-      const transformResult = await this.pipeline.transform(filePath);
-      let cached = this.cache.get(relativeId, transformResult.hash);
-      if (!cached) {
-        cached = {
-          hash: transformResult.hash, code: transformResult.code,
-          imports: transformResult.imports, type: transformResult.type, timestamp: Date.now(),
-        };
-        this.cache.set(relativeId, cached);
+      const source = fs.readFileSync(filePath, 'utf-8');
+      const hash = crypto.createHash('sha256').update(source).digest('hex');
+      let transformResult = this.cache.get(relativeId, hash);
+      if (!transformResult) {
+        transformResult = await this.pipeline.transform(filePath, source, hash);
+        this.cache.set(relativeId, { ...transformResult, timestamp: Date.now() });
       }
+
       const mod = this.moduleGraph.addModule(filePath, transformResult.type);
       mod.hash = transformResult.hash;
       this.moduleGraph.updateDependencies(filePath, transformResult.imports);
@@ -187,10 +184,10 @@ export class VelixPack {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const fullPath = path.join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name !== 'node_modules' && entry.name !== '.velix' && entry.name !== '.flx' && entry.name !== 'dist') {
+        if (!['node_modules', '.git', '.flx', '.velix', 'dist', 'coverage', '.next', '.turbo', '.cache'].includes(entry.name)) {
           results.push(...this.findSourceFiles(fullPath));
         }
-      } else if (/\.(tsx?|jsx?)$/.test(entry.name)) {
+      } else if (/\.(?:tsx?|jsx?)$/.test(entry.name) && !/\.d\.[cm]?ts$/i.test(entry.name)) {
         results.push(fullPath);
       }
     }
@@ -201,6 +198,5 @@ export class VelixPack {
   public getStats(): BuildStats { return this.stats; }
 }
 
-export const FlxPack = VelixPack;
-export type FlxPack = VelixPack;
+
 

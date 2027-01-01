@@ -9,10 +9,6 @@ export default defineConfig({
       '@florynx-labs/flx-react': path.resolve(__dirname, 'packages/flx-react/src/index.ts'),
       '@florynx-labs/flx-pack': path.resolve(__dirname, 'packages/flx-pack/src/index.ts'),
       '@florynx-labs/flx': path.resolve(__dirname, 'packages/flx/index.ts'),
-      '@teamvelix/velix-core': path.resolve(__dirname, 'packages/flx-core/src/index.ts'),
-      '@teamvelix/velix-react': path.resolve(__dirname, 'packages/flx-react/src/index.ts'),
-      '@teamvelix/velix-pack': path.resolve(__dirname, 'packages/flx-pack/src/index.ts'),
-      '@teamvelix/velix': path.resolve(__dirname, 'packages/flx/index.ts'),
     },
   },
   test: {

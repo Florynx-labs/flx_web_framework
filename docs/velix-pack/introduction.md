@@ -1,10 +1,10 @@
-# Velix Pack Beta — Introduction
+# FLX Pack Beta — Introduction
 
-Velix Pack is the incremental build and bundling engine designed specifically for the Velix ecosystem.
+FLX Pack is the incremental build and bundling engine designed specifically for the FLX ecosystem.
 
-## Why Velix Pack?
+## Why FLX Pack?
 
-Existing bundlers treat web applications as generic JavaScript module trees. Velix Pack natively understands Velix conventions:
+Existing bundlers treat web applications as generic JavaScript module trees. FLX Pack natively understands FLX conventions:
 - **Server/Client boundary enforcement**: Prevents server modules (`server/`) from accidentally leaking into client bundles with explicit errors.
 - **Route-based code splitting**: Automatically splits routes (`app/**/page.tsx`) into optimal client chunks.
 - **Persistent graph-aware caching**: Rebuilds only modified modules and their direct dependents.
@@ -12,20 +12,20 @@ Existing bundlers treat web applications as generic JavaScript module trees. Vel
 
 ## Quick Start
 
-Enable Velix Pack in development:
+Enable FLX Pack in development:
 
 ```bash
-velix dev --pack
+flx dev --pack
 ```
 
-Build for production with Velix Pack:
+Build for production with FLX Pack:
 
 ```bash
-velix build --pack
+flx build --pack
 ```
 
-Run Velix Pack diagnostics and analysis:
+Run FLX Pack diagnostics and analysis:
 
 ```bash
-velix pack --analyze
+flx pack --analyze
 ```

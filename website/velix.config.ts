@@ -1,4 +1,4 @@
-import { defineConfig, tailwindPlugin } from "@teamvelix/velix";
+import { defineConfig, tailwindPlugin } from "@florynx-labs/flx";
 
 export default defineConfig({
   app: { name: "website" },

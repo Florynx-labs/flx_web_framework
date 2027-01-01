@@ -1,11 +1,10 @@
 {
   "name": "@florynx-labs/create-flx-app",
   "version": "1.0.0",
-  "description": "Create FLX apps with one command",
+  "description": "Create FLX Web Framework applications with one command",
   "type": "module",
   "bin": {
-    "create-flx-app": "./dist/index.js",
-    "create-velix-app": "./dist/index.js"
+    "create-flx-app": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

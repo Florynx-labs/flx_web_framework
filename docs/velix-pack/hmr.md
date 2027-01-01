@@ -1,6 +1,6 @@
 # HMR Integration
 
-Velix Pack integrates directly with `velix-core` HMR WebSocket server.
+FLX Pack integrates directly with `flx-core` HMR WebSocket server.
 
 When a client component is modified:
 - Module graph calculates affected client chunks.

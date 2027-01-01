@@ -7,7 +7,7 @@ export class FSCache {
   private memoryCache: Map<string, CacheEntry> = new Map();
 
   constructor(projectRoot: string) {
-    this.cacheDir = path.join(projectRoot, '.velix', 'cache', 'pack');
+    this.cacheDir = path.join(projectRoot, '.flx', 'cache', 'pack');
     this.ensureCacheDir();
   }
 

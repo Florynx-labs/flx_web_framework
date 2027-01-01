@@ -99,8 +99,9 @@ export class ModuleGraph {
     const affected = new Set<string>();
     const queue = [startId];
 
-    while (queue.length > 0) {
-      const currentId = queue.shift()!;
+    // A cursor avoids Array.shift()'s repeated O(n) reindexing on large graphs.
+    for (let cursor = 0; cursor < queue.length; cursor += 1) {
+      const currentId = queue[cursor];
       if (!affected.has(currentId)) {
         affected.add(currentId);
         const mod = this.modules.get(currentId);

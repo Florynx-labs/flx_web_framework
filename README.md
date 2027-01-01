@@ -1,281 +1,151 @@
-# flx v1.3
+# FLX Web Framework
 
 <p align="center">
-  <img src="./assets/flx_logo.png" width="100%" alt="flx cover" />
+  <img src="./assets/flx_banner.png" width="100%" alt="FLX Web Framework by Florynx Labs" />
 </p>
 
-> **A modern full-stack React framework** optimized for performance, SEO, simplicity, and developer experience.
+> **A modern full-stack React framework by Florynx Labs.**  
+> Build without limits.
 
-Velix is a lightweight but powerful React 19 framework featuring file-based routing, SSR, SSG, Islands architecture, built-in SEO optimization, and an intuitive CLI.
+FLX is a TypeScript-first full-stack framework built around React 19. It brings file-based routing, server rendering, static generation, server-side data loading, mutations, caching, and a developer CLI into one cohesive application platform.
 
-## ✨ Features
+## What FLX provides
 
-- ⚡ **React 19** — SSR, islands hydration and Server Actions (React Server Components are planned, not implemented)
-- 📦 **Velix Pack Beta** — Incremental build engine on esbuild, still in beta (`--pack`)
-- 🏗️ **Core/React Split** — Clean, decoupled architecture for stability
-- 🚀 **Advanced Caching** — High-performance LRU cache with SWR, TTL, and tags
-- 📁 **File-based Routing** — Intuitive `app/` directory convention
-- 🏝️ **Islands Architecture** — Partial hydration for minimal JavaScript
-- 🔍 **SEO First** — Automatic meta tags, Open Graph, sitemaps, robots.txt
-- 🖥️ **SSR + SSG + ISR** — Choose the right rendering for each page
-- 🧩 **Plugin System** — Extend with auth, database, analytics, and more
-- 🛠️ **Powerful CLI** — Lazy-loaded CLI to scaffold pages, components, APIs, and more
-- 🔧 **DevTools** — Route explorer, hydration inspector, performance metrics
-- 📦 **Node.js runtime** — Runs on Node.js today; edge adapters are planned
-- 🤖 **AI Assistant** — Built-in CLI AI for code generation
-- 🔥 **HMR** — WebSocket-based Hot Module Replacement with Dev Overlay *(v5.2)*
-- 🛤️ **Type-safe API Routes** — `defineRoute` + Zod-powered Server Actions v2 *(v5.2)*
-- 🔄 **Loaders** — Fully-typed server loaders via `defineLoader` *(v5.2)*
-- 🪝 **`useAction` Hook** — Client-side ergonomic hook for server actions *(v5.2)*
+- **React 19 rendering** — server-side rendering and client hydration.
+- **File-based routing** — nested layouts, dynamic segments, and catch-all routes.
+- **Rendering strategies** — SSR, SSG, and incremental revalidation capabilities.
+- **Server data loaders** — typed data loading with cache controls.
+- **Server Actions** — validated server-side mutations.
+- **API routes** — typed HTTP endpoints.
+- **Islands architecture** — selective client hydration.
+- **Caching** — adapter-based cache interfaces, request deduplication, tags, TTL, and SWR patterns.
+- **Developer experience** — development server, HMR, diagnostics, generators, and bundle analysis.
+- **FLX Pack** — incremental bundling and module-graph tooling (experimental; see its documentation before production use).
+- **Extensibility** — plugin system and optional Redis cache adapter.
 
-## 📦 Architecture
+> React Server Components are not advertised as a supported feature in this release. Consult the current package implementation and release notes before relying on any experimental capability.
 
-Starting in Velix v5, the framework is architecturally decoupled into two layers:
-- **`@teamvelix/velix-core`**: A framework-agnostic engine handling routing, cache, and actions.
-- **`@teamvelix/velix-react`**: The React adapter providing hooks, components, and SSR.
+## Monorepo architecture
 
-You import everything from the unified `@teamvelix/velix` package as usual.
+| Package | Responsibility |
+|---|---|
+| `@florynx-labs/flx` | Main framework, runtime, routing, rendering, and configuration |
+| `@florynx-labs/flx-core` | Framework core, cache abstractions, router primitives, and shared types |
+| `@florynx-labs/flx-react` | React bindings, hydration, hooks, and error components |
+| `@florynx-labs/flx-cli` | `flx` command-line interface |
+| `@florynx-labs/flx-pack` | Incremental build engine (experimental) |
+| `@florynx-labs/flx-cache-redis` | Redis implementation of the cache adapter |
+| `@florynx-labs/create-flx-app` | New-project scaffolder |
 
-## 📦 Installation
+The repository is a pnpm workspace. Package source lives under `packages/`; the documentation website and starter templates are maintained alongside it.
 
-### Option 1: Create New App (Recommended)
+## Requirements
 
-The fastest way to get started:
+- Node.js 18 or newer
+- pnpm (use the version pinned in `package.json`)
+- React 19 and React DOM 19 in applications
+
+## Create an application
 
 ```bash
-npx create-velix-app@latest my-app
+npx @florynx-labs/create-flx-app@latest my-app
 cd my-app
-npm install
 npm run dev
 ```
 
-This will:
-- ✅ Create a new Velix project with your chosen template
-- ✅ Install all dependencies automatically
-- ✅ Set up Tailwind CSS (optional)
-- ✅ Configure TypeScript
-
-### Option 2: Install CLI Globally
-
-For multiple projects or advanced usage:
+## Install FLX in an existing application
 
 ```bash
-# Install Velix CLI globally
-npm install -g @teamvelix/cli
-
-# Create a new project
-velix create my-app
-cd my-app
-npm install
-
-# Start development
-velix dev
+npm install @florynx-labs/flx react react-dom
+npm install -D @florynx-labs/flx-cli typescript @types/react @types/react-dom
 ```
 
-### Option 3: Manual Installation
-
-Add Velix to an existing project:
-
-```bash
-# Install core framework
-npm install @teamvelix/velix react react-dom
-
-# Install dev dependencies
-npm install -D @teamvelix/cli typescript @types/react @types/react-dom
-
-# Optional: Tailwind CSS
-npm install -D tailwindcss postcss autoprefixer
-```
-
-Then create a `velix.config.ts` file:
+Create `flx.config.ts`:
 
 ```ts
-import { defineConfig } from "@teamvelix/velix";
-
-export default defineConfig({
-  app: { name: "My App" },
-  server: { port: 3000 },
-});
-```
-
-## 📁 Project Structure
-
-```
-my-velix-app/
-├── app/
-│   ├── layout.tsx          → Root layout
-│   ├── page.tsx            → Home page (/)
-│   ├── dashboard/
-│   │   ├── layout.tsx      → Dashboard layout
-│   │   ├── page.tsx        → /dashboard
-│   │   └── [id].tsx        → /dashboard/:id
-│   └── blog/
-│       ├── page.tsx        → /blog
-│       └── [slug].tsx      → /blog/:slug
-├── components/
-├── server/
-│   ├── api/                → HTTP API routes (v5.2)
-│   │   ├── users.ts        → GET/POST  /api/users
-│   │   ├── users.[id].ts   → GET/PUT/DELETE /api/users/:id
-│   │   └── auth/
-│   │       └── [...slug].ts → catch-all /api/auth/*
-│   ├── loaders/            → Server loaders (v5.2)
-│   │   └── dashboard.loader.ts
-│   └── actions/            → Server Actions v2 (v5.2)
-│       └── post.actions.ts
-├── styles/
-├── velix.config.ts
-└── package.json
-```
-
-## ⚙️ Configuration
-
-```ts
-// velix.config.ts
-import { defineConfig } from "@teamvelix/velix";
+import { defineConfig } from "@florynx-labs/flx";
 
 export default defineConfig({
   app: {
-    name: "My App",
-    url: "https://example.com"
+    name: "My FLX App",
+    url: "https://example.com",
   },
-  server: { port: 3000 },
+  server: {
+    host: "localhost",
+    port: 3000,
+  },
   seo: {
     sitemap: true,
     robots: true,
-    openGraph: true
+    openGraph: true,
   },
-  plugins: []
 });
 ```
 
-## 🛠️ CLI Commands
+## Application structure
 
-### Development
-
-```bash
-velix dev          # Start development server with hot reload
-velix build        # Build for production
-velix start        # Start production server
-velix doctor       # Health check & diagnostics
-velix info         # Framework & environment info
+```text
+my-app/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── dashboard/
+│       ├── layout.tsx
+│       └── page.tsx
+├── server/
+│   ├── api/
+│   ├── loaders/
+│   └── actions/
+├── components/
+├── public/
+├── flx.config.ts
+└── package.json
 ```
 
-### Generators
+## CLI
 
 ```bash
-velix g page <name>        # Generate a new page
-velix g component <name>   # Generate a component
-velix g api <name>         # Generate an API route
-velix g layout <name>      # Generate a layout
-velix g action <name>      # Generate a server action
-velix g proxy <name>       # Generate a proxy interceptor
-velix g hook <name>        # Generate a custom hook
-velix g context <name>     # Generate a React context
+flx dev                 # Start the development server
+flx build               # Create a production build
+flx start               # Start the production server
+flx doctor              # Diagnose the local project and environment
+flx info                # Print framework and environment information
+flx analyze             # Inspect bundle output
+flx g page dashboard    # Generate a page
+flx g api users         # Generate an API route
+flx pack --analyze      # Inspect FLX Pack output (experimental)
 ```
 
-### Project Creation
+## Documentation
+
+- [Getting started](./docs/README.md)
+- [Architecture](./ARCHITECTURE.md)
+- [API routes](./docs/api-routes.md)
+- [Server Actions](./docs/server-actions.md)
+- [Loaders](./docs/loaders.md)
+- [HMR](./docs/hmr.md)
+- [Best practices](./docs/best-practices.md)
+- [Known issues](./docs/known-issues.md)
+- [Roadmap](./docs/roadmap.md)
+- [FLX Pack documentation](./docs/velix-pack/introduction.md)
+
+## Development
 
 ```bash
-velix create <name>                    # Create new project (interactive)
-velix create <name> --template=minimal # Use minimal template
-velix create <name> --no-tailwind      # Skip Tailwind CSS
+pnpm install
+pnpm dev
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build:packages
 ```
 
-### UI Components (Shadcn-style)
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines. Check the current CI workflows and package scripts for the authoritative validation commands.
 
-```bash
-velix ui add button        # Add button component
-# More components coming soon
-```
+## Project identity
 
-### Other
+FLX Web Framework is developed and maintained by **Florynx Labs**. FLX is the active product identity and the supported CLI name. Historical references to the former project name may remain in migration history or compatibility notes, but they are not active product branding.
 
-```bash
-velix analyze      # Bundle analysis and asset size breakdown
-```
+## License
 
-## 🟢 Feature Stability Matrix
-
-| Feature | Stability | Description |
-|---|---|---|
-| **File-based Routing & Layouts** | `Stable` | Next.js-style nested layouts and dynamic routes |
-| **Unified Cache (`VelixCache`)** | `Stable` | Framework-wide caching, `revalidatePath`, `revalidateTag`, `unstable_cache` |
-| **Server Actions v2 & Security** | `Stable` | React 19 actions with CSRF/Origin checks & prototype protection |
-| **Server Loaders (`defineLoader`)** | `Stable` | Data loading with SWR, `maxAge`, `tags`, and `noStore` options |
-| **Islands Architecture** | `Stable` | Hashed static client bundles and deterministic hydration |
-| **Velix Pack (`--pack`)** | `Beta` | High-speed AST module graph and incremental bundler |
-| **Velix Inspector** | `Experimental` | Runtime telemetry overlay & route explorer |
-
-## 📚 Documentation
-
-Comprehensive guides and API references:
-
-- **[Getting Started](./docs/README.md)** - Quick start guide and overview
-- **[HMR & Dev Overlay](./docs/hmr.md)** - Hot Module Replacement and error overlay *(v5.2)*
-- **[Server Actions](./docs/server-actions.md)** - Execute server code from components
-- **[API Routes](./docs/api-routes.md)** - Create custom HTTP endpoints
-- **[Loaders](./docs/loaders.md)** - Type-safe server data loading *(v5.2)*
-- **[Best Practices](./docs/best-practices.md)** - Development guidelines
-- **[Roadmap](./docs/roadmap.md)** - Upcoming features and plugins
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-**Module not found errors:**
-```bash
-# Clear node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-```
-
-**Tailwind CSS not working:**
-```bash
-# Ensure Tailwind is installed
-npm install -D tailwindcss postcss autoprefixer
-
-# Check that velix.config.ts includes tailwindPlugin
-import { defineConfig, tailwindPlugin } from "@teamvelix/velix";
-
-export default defineConfig({
-  plugins: [tailwindPlugin()]
-});
-```
-
-**Port already in use:**
-```bash
-# Change port in velix.config.ts
-export default defineConfig({
-  server: { port: 3001 }
-});
-```
-
-### Getting Help
-
-- 📖 Check the [documentation](./docs/README.md)
-- 💬 Join our [Discord community](https://discord.gg/velix)
-- 🐛 Report bugs on [GitHub Issues](https://github.com/Velixteam/velix/issues)
-
-## 📦 NPM Packages
-
-| Package | Version | Description |
-|---------|---------|-------------|
-| [@teamvelix/velix](https://npmjs.com/package/@teamvelix/velix) | ![npm](https://img.shields.io/npm/v/@teamvelix/velix) | Core framework |
-| [@teamvelix/velix-pack](https://npmjs.com/package/@teamvelix/velix-pack) | `0.1.0-beta.1` | Incremental build engine |
-| [create-velix-app](https://npmjs.com/package/create-velix-app) | ![npm](https://img.shields.io/npm/v/create-velix-app) | Project scaffolding |
-| [@teamvelix/cli](https://npmjs.com/package/@teamvelix/cli) | ![npm](https://img.shields.io/npm/v/@teamvelix/cli) | Command-line interface |
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md) for details.
-
-## 💬 Community
-
-- **Discord**: [Join our community](https://discord.gg/RpGgfcFnFA)
-- **GitHub Discussions**: [Ask questions & share ideas](https://github.com/velix/velix/discussions)
-- **Twitter**: [@VelixFramework](https://twitter.com/VelixFramework)
-
-## �📄 License
-
-MIT © Velix Team
+MIT

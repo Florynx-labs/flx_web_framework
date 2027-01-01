@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * create-velix-app
- * Create a new Velix v5 project with one command
+ * create-FLX-app
+ * Create a new FLX v5 project with one command
  *
- * Usage: npx create-velix-app my-app
+ * Usage: npx create-FLX-app my-app
  */
 
 import fs from 'fs';
@@ -153,7 +153,7 @@ function generateTemplate(dir: string, name: string, template: string, useTailwi
   write(path.join(dir, 'tsconfig.json'), JSON.stringify({
     compilerOptions: { target: 'ES2022', module: 'ESNext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, esModuleInterop: true, skipLibCheck: true },
     include: ['app/**/*.ts', 'app/**/*.tsx', 'server/**/*.ts', 'components/**/*.tsx'],
-    exclude: ['node_modules', '.flx', '.velix']
+    exclude: ['node_modules', '.flx', '.FLX']
   }, null, 2));
 
   // app/
@@ -176,7 +176,7 @@ function generateTemplate(dir: string, name: string, template: string, useTailwi
   if (template !== 'minimal') {
     // server/api/
     fs.mkdirSync(path.join(dir, 'server', 'api'), { recursive: true });
-    write(path.join(dir, 'server', 'api', 'hello.ts'), `export function GET() { return Response.json({ message: "Hello from Velix!" }); }\n`);
+    write(path.join(dir, 'server', 'api', 'hello.ts'), `export function GET() { return Response.json({ message: "Hello from FLX!" }); }\n`);
   }
 
   if (template === 'blog') {
@@ -338,23 +338,23 @@ function generateGlobalsCss(useTailwind: boolean) {
   --flx-text: #e8ebe5;
   --flx-error: #ff6b6b;
 
-  --velix-bg: #0a0a0a;
-  --velix-surface: #111211;
-  --velix-border: #1e201e;
-  --velix-accent: #00e87a;
-  --velix-accent-light: #39ffa0;
-  --velix-accent-hover: #00c96a;
-  --velix-accent-glow: rgba(0,232,122,0.15);
-  --velix-accent-deep: #001a0d;
-  --velix-success: #00e87a;
-  --velix-muted: #6b7068;
-  --velix-text: #e8ebe5;
-  --velix-error: #ff6b6b;
+  --FLX-bg: #0a0a0a;
+  --FLX-surface: #111211;
+  --FLX-border: #1e201e;
+  --FLX-accent: #00e87a;
+  --FLX-accent-light: #39ffa0;
+  --FLX-accent-hover: #00c96a;
+  --FLX-accent-glow: rgba(0,232,122,0.15);
+  --FLX-accent-deep: #001a0d;
+  --FLX-success: #00e87a;
+  --FLX-muted: #6b7068;
+  --FLX-text: #e8ebe5;
+  --FLX-error: #ff6b6b;
 }
 
 body {
-  background-color: var(--velix-bg);
-  color: var(--velix-text);
+  background-color: var(--FLX-bg);
+  color: var(--FLX-text);
   font-family: 'Geist', sans-serif;
   margin: 0;
   -webkit-font-smoothing: antialiased;
@@ -396,7 +396,7 @@ function generateLayoutTsx(name: string, template: string, useTailwind: boolean)
 import Navbar from "../components/layout/navbar";
 import Footer from "../components/layout/footer";
 
-export const metadata = { title: "${name}", description: "Built with Velix v5.3" };
+export const metadata = { title: "${name}", description: "Built with FLX v5.3" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -417,7 +417,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return `import "./globals.css";
 
-export const metadata = { title: "${name}", description: "Built with Velix v5.3" };
+export const metadata = { title: "${name}", description: "Built with FLX v5.3" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -499,7 +499,7 @@ function generateMinimalPage(useTailwind: boolean): string {
       
       <header ${styles.header}>
         <div ${styles.dot} />
-        <span ${styles.logo}>Velix</span>
+        <span ${styles.logo}>FLX</span>
         <span ${styles.badge}>v5.3</span>
       </header>
 
@@ -529,15 +529,15 @@ function generateMinimalPage(useTailwind: boolean): string {
         </div>
 
         <div ${styles.linksRow}>
-          <a href="https://teamvelix.vercel.app" target="_blank" rel="noreferrer" ${styles.linkCard}>
+          <a href="https://teamFLX.vercel.app" target="_blank" rel="noreferrer" ${styles.linkCard}>
             <span ${styles.linkTitle}>Docs &rarr;</span>
             <span ${styles.linkDesc}>Read the documentation</span>
           </a>
-          <a href="https://github.com/Velixteam/velix/tree/main/examples" target="_blank" rel="noreferrer" ${styles.linkCard}>
+          <a href="https://github.com/FLXteam/FLX/tree/main/examples" target="_blank" rel="noreferrer" ${styles.linkCard}>
             <span ${styles.linkTitle}>Examples &rarr;</span>
             <span ${styles.linkDesc}>See what's possible</span>
           </a>
-          <a href="https://discord.gg/velix" target="_blank" rel="noreferrer" ${styles.linkCard}>
+          <a href="https://discord.gg/FLX" target="_blank" rel="noreferrer" ${styles.linkCard}>
             <span ${styles.linkTitle}>Discord &rarr;</span>
             <span ${styles.linkDesc}>Join the community</span>
           </a>
@@ -545,7 +545,7 @@ function generateMinimalPage(useTailwind: boolean): string {
       </main>
 
       <footer ${styles.footer}>
-        <span ${styles.footerText}>Built with Velix v5.3</span>
+        <span ${styles.footerText}>Built with FLX v5.3</span>
       </footer>
     </div>
   );
@@ -555,13 +555,13 @@ function generateMinimalPage(useTailwind: boolean): string {
 
 function generateDefaultPage(useTailwind: boolean): string {
   if (!useTailwind) {
-    return `export const metadata = { title: "Welcome to Velix" };
+    return `export const metadata = { title: "Welcome to FLX" };
 
 export default function HomePage() {
   return (
     <main style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#0a0a0a", color: "#e8ebe5" }}>
       <h1 style={{ fontSize: "3rem", fontWeight: 800 }}>Build faster. <span style={{ color: "#00e87a" }}>Ship smarter.</span></h1>
-      <p style={{ color: "#6b7068", marginTop: "0.5rem" }}>Velix v5.3 is here.</p>
+      <p style={{ color: "#6b7068", marginTop: "0.5rem" }}>FLX v5.3 is here.</p>
     </main>
   );
 }
@@ -576,7 +576,7 @@ export default function HomePage() {
   const [copied, setCopied] = useState(false);
   
   const handleCopy = () => {
-    navigator.clipboard.writeText('npx create-velix-app@latest');
+    navigator.clipboard.writeText('npx create-FLX-app@latest');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -590,7 +590,7 @@ export default function HomePage() {
         
         <div className="z-10 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#111211] border border-[#1e201e] mb-8">
           <div className="w-2 h-2 rounded-full bg-[#00e87a] animate-[pulse-green_2s_ease-in-out_infinite]" />
-          <span className="text-[13px] text-[#6b7068]">Velix v5.3 is here</span>
+          <span className="text-[13px] text-[#6b7068]">FLX v5.3 is here</span>
         </div>
 
         <h1 className="z-10 text-[4rem] md:text-[5rem] font-bold leading-none tracking-tight mb-6">
@@ -604,7 +604,7 @@ export default function HomePage() {
 
         <div className="z-10 flex flex-col sm:flex-row items-center gap-4 mb-16">
           <a href="#" className="px-8 py-3.5 bg-[#00e87a] text-[#0a0a0a] font-bold rounded-lg hover:opacity-90 hover:-translate-y-[1px] transition-all">Get started &rarr;</a>
-          <a href="https://github.com/Velixteam/velix" className="px-8 py-3.5 bg-transparent text-[#e8ebe5] border border-[#1e201e] rounded-lg hover:border-[#6b7068] transition-all">View on GitHub</a>
+          <a href="https://github.com/FLXteam/FLX" className="px-8 py-3.5 bg-transparent text-[#e8ebe5] border border-[#1e201e] rounded-lg hover:border-[#6b7068] transition-all">View on GitHub</a>
         </div>
 
         <div className="z-10 w-full max-w-[520px] bg-[#111211] border border-[#1e201e] rounded-xl text-left overflow-hidden shadow-2xl mx-4 md:mx-0">
@@ -619,10 +619,10 @@ export default function HomePage() {
           </div>
           <div className="p-4 font-mono text-[13px] leading-loose text-[#e8ebe5]">
             <div className="opacity-0 animate-[termFade_0.2s_ease-out_forwards]" style={{ animationDelay: '0ms' }}>
-              <span className="text-[#6b7068]">$</span> <span className="text-[#00e87a]">npx create-velix-app@latest</span> my-app
+              <span className="text-[#6b7068]">$</span> <span className="text-[#00e87a]">npx create-FLX-app@latest</span> my-app
             </div>
             <div className="opacity-0 animate-[termFade_0.2s_ease-out_forwards] text-[#6b7068]" style={{ animationDelay: '600ms' }}>
-              ✓ Detected Velix v5.3
+              ✓ Detected FLX v5.3
             </div>
             <div className="opacity-0 animate-[termFade_0.2s_ease-out_forwards] text-[#6b7068]" style={{ animationDelay: '1200ms' }}>
               ✓ Installing dependencies...
@@ -661,7 +661,7 @@ export default function HomePage() {
       {/* SECTION 3 - Convention */}
       <section className="py-32 flex flex-col items-center px-6">
         <h2 className="text-[2.5rem] font-bold text-[#e8ebe5] mb-2 text-center">Server logic where it belongs.</h2>
-        <p className="text-[#6b7068] text-center max-w-[500px] mb-16 leading-relaxed">Next.js mixes your frontend and backend.<br/>Velix keeps them separate.</p>
+        <p className="text-[#6b7068] text-center max-w-[500px] mb-16 leading-relaxed">Next.js mixes your frontend and backend.<br/>FLX keeps them separate.</p>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-[900px]">
           <div className="rounded-xl border border-[rgba(255,107,107,0.15)] bg-[#111211] overflow-hidden">
@@ -679,7 +679,7 @@ app/
           
           <div className="rounded-xl border border-[rgba(0,232,122,0.15)] bg-[#111211] overflow-hidden">
             <div className="bg-[rgba(0,232,122,0.05)] border-b border-[rgba(0,232,122,0.15)] px-4 py-3 flex items-center gap-2">
-              <span className="text-[#00e87a] font-mono text-sm font-bold">✅ Velix</span>
+              <span className="text-[#00e87a] font-mono text-sm font-bold">✅ FLX</span>
             </div>
             <div className="p-6 font-mono text-[13px] text-[#6b7068] leading-[2.5] whitespace-pre overflow-x-auto">
 app/
@@ -709,7 +709,7 @@ server/
             { icon: "🚀", title: "Smart caching", desc: "LRU + SWR + TTL + tag invalidation. ICacheAdapter for Redis in production." },
             { icon: "🔍", title: "SEO first", desc: "Auto sitemaps, Open Graph, robots.txt. Perfect Lighthouse scores by default." },
             { icon: "🐛", title: "Error system", desc: "defineError, cascade boundaries, beautiful error pages. Never show a blank screen." },
-            { icon: "📦", title: "Redis ready", desc: "Distributed cache via @velix/cache-redis. Multi-instance HMR with Pub/Sub." },
+            { icon: "📦", title: "Redis ready", desc: "Distributed cache via @FLX/cache-redis. Multi-instance HMR with Pub/Sub." },
             { icon: "🤖", title: "AI native", desc: "agent.md + Cursor rules out of the box. Every template is AI-ready." }
           ].map((f, i) => (
             <div key={i} className="bg-[#111211] p-8 hover:bg-[#131513] transition-colors">
@@ -733,7 +733,7 @@ server/
               <span className="text-[#6b7068] text-[13px] font-mono">server/loaders/blog.loader.ts</span>
             </div>
             <div className="p-6 font-mono text-[13px] leading-loose whitespace-pre overflow-x-auto text-[#e8ebe5]">
-<span className="text-[#c084fc]">import</span> {"{ defineLoader, NotFoundError }"} <span className="text-[#c084fc]">from</span> <span className="text-[#86efac]">'velix/server'</span>
+<span className="text-[#c084fc]">import</span> {"{ defineLoader, NotFoundError }"} <span className="text-[#c084fc]">from</span> <span className="text-[#86efac]">'FLX/server'</span>
 
 <span className="text-[#c084fc]">export const</span> <span className="text-[#00e87a]">blogLoader</span> = <span className="text-[#00e87a]">defineLoader</span>(<span className="text-[#c084fc]">async</span> {"({ params }) => {"}
   <span className="text-[#c084fc]">const</span> post = <span className="text-[#c084fc]">await</span> db.post.findUnique{"({"}
@@ -751,7 +751,7 @@ server/
             </div>
             <div className="p-6 font-mono text-[13px] leading-loose whitespace-pre overflow-x-auto text-[#e8ebe5]">
 <span className="text-[#c084fc]">import</span> {"{ blogLoader }"} <span className="text-[#c084fc]">from</span> <span className="text-[#86efac]">'~/server/loaders/blog.loader'</span>
-<span className="text-[#c084fc]">import type</span> {"{ InferLoaderData }"} <span className="text-[#c084fc]">from</span> <span className="text-[#86efac]">'velix'</span>
+<span className="text-[#c084fc]">import type</span> {"{ InferLoaderData }"} <span className="text-[#c084fc]">from</span> <span className="text-[#86efac]">'FLX'</span>
 
 <span className="text-[#c084fc]">export const</span> loader = blogLoader
 
@@ -771,13 +771,13 @@ server/
       <section className="py-32 flex flex-col items-center justify-center text-center relative bg-[#0d0f0d] border-t border-[#1e201e] w-full">
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(0,232,122,0.03),transparent_60%)]" />
         <h2 className="text-[3rem] font-bold text-[#e8ebe5] mb-4 z-10">Ready to ship?</h2>
-        <p className="text-[#6b7068] mb-10 max-w-[400px] z-10 text-[15px]">Join developers building with Velix.<br/>No credit card. No lock-in. Just code.</p>
+        <p className="text-[#6b7068] mb-10 max-w-[400px] z-10 text-[15px]">Join developers building with FLX.<br/>No credit card. No lock-in. Just code.</p>
         
         <div className="z-10 flex flex-col items-center">
           <button onClick={handleCopy} className="group relative bg-[#00e87a] hover:bg-[#00c96a] text-[#0a0a0a] font-mono font-bold text-[16px] md:text-[18px] py-4 px-8 rounded-xl shadow-[0_0_20px_rgba(0,232,122,0.2)] hover:shadow-[0_0_30px_rgba(0,232,122,0.3)] transition-all flex items-center gap-3 cursor-pointer">
-            {copied ? "✓ Copied!" : "$ npx create-velix-app@latest"}
+            {copied ? "✓ Copied!" : "$ npx create-FLX-app@latest"}
           </button>
-          <p className="text-[#6b7068] text-[13px] mt-6">Or: npm create velix-app@latest &middot; pnpm create velix-app</p>
+          <p className="text-[#6b7068] text-[13px] mt-6">Or: npm create FLX-app@latest &middot; pnpm create FLX-app</p>
         </div>
       </section>
     </main>
@@ -787,7 +787,7 @@ server/
 }
 function generateNavbar(useTailwind: boolean): string {
   if (!useTailwind) {
-    return `export default function Navbar() { return <nav style={{ padding: "1.25rem 2.5rem", borderBottom: "1px solid #1e201e", display: "flex", justifyContent: "space-between", backgroundColor: "#0a0a0a" }}><div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}><div style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#00e87a" }} /><strong style={{ color: "#e8ebe5" }}>Velix</strong></div></nav>; }`;
+    return `export default function Navbar() { return <nav style={{ padding: "1.25rem 2.5rem", borderBottom: "1px solid #1e201e", display: "flex", justifyContent: "space-between", backgroundColor: "#0a0a0a" }}><div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}><div style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#00e87a" }} /><strong style={{ color: "#e8ebe5" }}>FLX</strong></div></nav>; }`;
   }
   return `export default function Navbar() {
   return (
@@ -795,7 +795,7 @@ function generateNavbar(useTailwind: boolean): string {
       <div className="max-w-[1200px] mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-[#00e87a]" />
-          <span className="font-bold text-[#e8ebe5] text-lg">Velix</span>
+          <span className="font-bold text-[#e8ebe5] text-lg">FLX</span>
           <span className="text-[#6b7068] bg-[#1e201e] px-2 py-0.5 rounded-full text-xs hidden sm:inline-block">v5.3</span>
         </div>
         <div className="hidden md:flex items-center gap-8">
@@ -804,7 +804,7 @@ function generateNavbar(useTailwind: boolean): string {
           <a href="#" className="text-[#6b7068] hover:text-[#e8ebe5] text-sm transition-colors">Dashboard</a>
         </div>
         <div className="flex items-center gap-4 md:gap-6">
-          <a href="https://github.com/Velixteam/velix" className="text-[#6b7068] hover:text-[#e8ebe5] transition-colors">
+          <a href="https://github.com/FLXteam/FLX" className="text-[#6b7068] hover:text-[#e8ebe5] transition-colors">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
@@ -830,7 +830,7 @@ function generateFooter(useTailwind: boolean): string {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-2 h-2 rounded-full bg-[#00e87a]" />
-              <span className="font-bold text-[#e8ebe5] text-lg">Velix</span>
+              <span className="font-bold text-[#e8ebe5] text-lg">FLX</span>
             </div>
             <p className="text-[#6b7068] text-sm mb-4">The full-stack React framework.</p>
             <p className="text-[#6b7068] text-xs">Built by Florynx Labs</p>
@@ -856,7 +856,7 @@ function generateFooter(useTailwind: boolean): string {
           <div>
             <h4 className="text-[#e8ebe5] font-semibold mb-4">Deploy</h4>
             <ul className="flex flex-col gap-3 text-sm text-[#6b7068]">
-              <li><a href="#" className="hover:text-[#e8ebe5] transition-colors">Velix Cloud</a></li>
+              <li><a href="#" className="hover:text-[#e8ebe5] transition-colors">FLX Cloud</a></li>
               <li><a href="#" className="hover:text-[#e8ebe5] transition-colors">Pricing</a></li>
               <li><a href="#" className="hover:text-[#e8ebe5] transition-colors">Status</a></li>
               <li><a href="#" className="hover:text-[#e8ebe5] transition-colors">Roadmap</a></li>
@@ -864,7 +864,7 @@ function generateFooter(useTailwind: boolean): string {
           </div>
         </div>
         <div className="border-t border-[#1e201e] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[#6b7068] text-[13px]">© 2026 Florynx Labs · Velix v5.3 · MIT License</p>
+          <p className="text-[#6b7068] text-[13px]">© 2026 Florynx Labs · FLX v5.3 · MIT License</p>
           <div className="flex gap-6 text-[#6b7068] text-[13px]">
             <a href="#" className="hover:text-[#e8ebe5] transition-colors">Privacy</a>
             <a href="#" className="hover:text-[#e8ebe5] transition-colors">Terms</a>
@@ -896,12 +896,12 @@ export default function BlogPage() {
       <div className="max-w-4xl mx-auto px-6 py-24">
         <header className="mb-16 border-b border-[#1e201e] pb-12">
           <h1 className="text-6xl font-black tracking-tighter mb-4 ${useTailwind ? 'text-[#e8ebe5]' : ''}">Journal</h1>
-          <p className="text-xl text-[#6b7068] max-w-lg">Thoughts on software, design, and building the future with Velix.</p>
+          <p className="text-xl text-[#6b7068] max-w-lg">Thoughts on software, design, and building the future with FLX.</p>
         </header>
 
         <div className="grid gap-12">
           {[
-            { id: "1", slug: "hello-world", title: "The future of React is Velix", date: "Mar 21, 2026", excerpt: "Exploring the seamless synergy between React 19 and the Velix engine." },
+            { id: "1", slug: "hello-world", title: "The future of React is FLX", date: "Mar 21, 2026", excerpt: "Exploring the seamless synergy between React 19 and the FLX engine." },
             { id: "2", slug: "modern-styling", title: "Styling with purpose", date: "Mar 18, 2026", excerpt: "How we use Tailwind and CSS variables to create stunning dark mode interfaces." }
           ].map((post) => (
             <article key={post.id} className="group relative">
@@ -932,7 +932,7 @@ export default function BlogPage() {
         </header>
         <div className="prose prose-invert max-w-none">
           <p className="text-xl leading-relaxed text-[#6b7068] mb-8">
-            This article explores <strong>{params.slug}</strong> in depth. In Velix v5, dynamic routing is handled at the edge, providing near-instantaneous page transitions and perfect SEO out of the box.
+            This article explores <strong>{params.slug}</strong> in depth. In FLX v5, dynamic routing is handled at the edge, providing near-instantaneous page transitions and perfect SEO out of the box.
           </p>
           <div className="bg-[#111211] p-8 rounded-2xl border border-[#1e201e] italic text-[#6b7068]">
             "Design is not just what it looks like and feels like. Design is how it works."
@@ -952,7 +952,7 @@ export default function BlogPage() {
       <div className="max-w-xl text-center p-12 bg-[#111211] backdrop-blur-3xl rounded-3xl border border-[#1e201e]">
         <span className="bg-[rgba(0,232,122,0.1)] text-[#00e87a] px-4 py-1 rounded-full text-sm font-bold mb-6 inline-block">ID ROUTE</span>
         <h1 className="text-4xl font-black mb-4">Post Reference: #{params.id}</h1>
-        <p className="text-[#6b7068] mb-8 text-lg">Looking for a specific record? Velix allows you to mix route patterns seamlessly.</p>
+        <p className="text-[#6b7068] mb-8 text-lg">Looking for a specific record? FLX allows you to mix route patterns seamlessly.</p>
         <a href="/blog" className="text-[#00e87a] hover:underline font-semibold">Back to Blog</a>
       </div>
     </main>

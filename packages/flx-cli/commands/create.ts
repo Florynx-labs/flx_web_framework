@@ -193,7 +193,7 @@ export default defineConfig({
       forceConsistentCasingInFileNames: true,
     },
     include: ['app/**/*.ts', 'app/**/*.tsx', 'server/**/*.ts'],
-    exclude: ['node_modules', '.flx', '.velix']
+    exclude: ['node_modules', '.flx', '.flx']
   }, null, 2));
 
   fs.mkdirSync(path.join(dir, 'app'), { recursive: true });
@@ -201,7 +201,7 @@ export default defineConfig({
   writeFile(
     path.join(dir, 'app', 'globals.css'),
     useTailwind
-      ? `@import "tailwindcss" source(none);\n@source "../app";\n@source "../components";\n\n@theme {\n  --color-flx-deep: #0a0a0a;\n  --color-flx-dark: #111211;\n  --color-flx-accent: #00e87a;\n  --color-flx-cyan: #39ffa0;\n  --color-flx-glow: rgba(0,232,122,0.15);\n  --color-velix-deep: #0a0a0a;\n  --color-velix-dark: #111211;\n  --color-velix-accent: #00e87a;\n  --color-velix-cyan: #39ffa0;\n  --color-velix-glow: rgba(0,232,122,0.15);\n}\n`
+      ? `@import "tailwindcss" source(none);\n@source "../app";\n@source "../components";\n\n@theme {\n  --color-flx-deep: #0a0a0a;\n  --color-flx-dark: #111211;\n  --color-flx-accent: #00e87a;\n  --color-flx-cyan: #39ffa0;\n  --color-flx-glow: rgba(0,232,122,0.15);\n  --color-flx-deep: #0a0a0a;\n  --color-flx-dark: #111211;\n  --color-flx-accent: #00e87a;\n  --color-flx-cyan: #39ffa0;\n  --color-flx-glow: rgba(0,232,122,0.15);\n}\n`
       : `body { margin: 0; font-family: sans-serif; }\n`
   );
 

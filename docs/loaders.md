@@ -1,6 +1,6 @@
 # Data Loaders (v5.2)
 
-Velix provides a fully typed `defineLoader` utility for fetching server-side data before rendering a page or an island. 
+FLX provides a fully typed `defineLoader` utility for fetching server-side data before rendering a page or an island. 
 
 Loaders run **exclusively on the server**. They are the perfect place to safely connect to your database, read files, or call external APIs without leaking secrets to the client.
 
@@ -10,7 +10,7 @@ Create a loader in `server/loaders/` using `defineLoader`.
 
 ```ts
 // server/loaders/user.loader.ts
-import { defineLoader } from '@teamvelix/velix/server';
+import { defineLoader } from '@florynx-labs/flx/server';
 import { db } from '../db';
 
 export const userProfileLoader = defineLoader(async (ctx) => {
@@ -35,11 +35,11 @@ The `ctx` object passed to your loader contains:
 
 ## Using Loaders in Components
 
-You can consume loaders directly in your Server Components. Thanks to React 19's `use` hook and Velix's `useAsyncData` wrapper, the data is strongly typed out of the box.
+You can consume loaders directly in your Server Components. Thanks to React 19's `use` hook and FLX's `useAsyncData` wrapper, the data is strongly typed out of the box.
 
 ```tsx
 // app/users/[id].tsx
-import { useAsyncData } from '@teamvelix/velix';
+import { useAsyncData } from '@florynx-labs/flx';
 import { userProfileLoader } from '../../server/loaders/user.loader';
 
 export default function UserProfile({ params }) {
@@ -61,11 +61,11 @@ export default function UserProfile({ params }) {
 
 ## Caching
 
-You can use Velix's `unstable_cache` to memoize the results of expensive loader operations:
+You can use FLX's `unstable_cache` to memoize the results of expensive loader operations:
 
 ```ts
-import { defineLoader } from '@teamvelix/velix/server';
-import { unstable_cache } from '@teamvelix/velix';
+import { defineLoader } from '@florynx-labs/flx/server';
+import { unstable_cache } from '@florynx-labs/flx';
 
 export const expensiveLoader = defineLoader(async (ctx) => {
   return unstable_cache(
