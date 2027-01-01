@@ -1,6 +1,6 @@
 {
   "name": "@florynx-labs/flx-cli",
-  "version": "1.0.0",
+  "version": "27.0.0",
   "description": "FLX Web Framework CLI — create, develop, diagnose, and build FLX applications",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
